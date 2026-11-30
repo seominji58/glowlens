@@ -1,0 +1,1789 @@
+[
+  {
+    "id": "kr-roundlab-dokdo-toner",
+    "brand": "라운드랩",
+    "brandEn": "ROUND LAB",
+    "name": "1025 독도 토너 200ml",
+    "line": "skincare",
+    "category": "toner",
+    "price": 15000,
+    "volume": "200ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "sensitive",
+      "dry",
+      "combination",
+      "oily"
+    ],
+    "concerns": [
+      "hydration",
+      "soothing",
+      "pores"
+    ],
+    "texture": "watery",
+    "finishLabel": "끈적임 없는 산뜻한 물토너 결 정돈",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "울릉도 해양심층수 미네랄과 판테놀로 매일 순하게 각질·수분 밸런스를 정돈해 주는 한국 대표 국민 데일리 토너입니다.",
+    "tags": [
+      "K-뷰티",
+      "네이버 베스트",
+      "무향·저자극"
+    ],
+    "ingredients": [
+      {
+        "name": "해양심층수 미네랄",
+        "benefit": "피부 수분 밸런스를 촉촉하고 편안하게 유지",
+        "tag": "속보습"
+      },
+      {
+        "name": "판테놀 · 알란토인",
+        "benefit": "세안 후 예민해진 피부 결을 부드럽게 진정",
+        "tag": "데일리 진정"
+      },
+      {
+        "name": "해칭 EX-07",
+        "benefit": "자극 없이 묵은 각질을 산뜻하게 정돈",
+        "tag": "매끈 결케어"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 라운드랩 1025 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=https%3A%2F%2Fshop-phinf.pstatic.net%2F20260126_10%2F1769395781352URPxY_JPEG%2F12287366027824761_265917685.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9%201025%20%EB%8F%85%EB%8F%84%20%ED%86%A0%EB%84%88%20200ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-roundlab-birch-sun",
+    "brand": "라운드랩",
+    "brandEn": "ROUND LAB",
+    "name": "자작나무 수분 선크림 SPF50+ PA++++ 50ml",
+    "line": "skincare",
+    "category": "suncare",
+    "price": 25000,
+    "volume": "50ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "sensitive",
+      "combination"
+    ],
+    "concerns": [
+      "hydration",
+      "soothing",
+      "barrier"
+    ],
+    "texture": "cream",
+    "finishLabel": "백탁 없이 로션처럼 촉촉한 수분 마무리",
+    "scentLabel": "은은한 식물 유래 향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": true,
+    "summary": "수분크림처럼 부드럽게 발리며 화장 밀림이 적어 4계절 데일리로 사랑받는 한국 대표 수분 선크림입니다.",
+    "tags": [
+      "K-뷰티",
+      "네이버 베스트",
+      "저자극"
+    ],
+    "ingredients": [
+      {
+        "name": "인제 자작나무 수액",
+        "benefit": "아미노산과 미네랄로 건조한 피부에 촉촉한 수분 공급",
+        "tag": "수분 충전"
+      },
+      {
+        "name": "비타 히알루론산",
+        "benefit": "자외선 아래에서도 촉촉한 수분막 유지",
+        "tag": "속건조 방지"
+      },
+      {
+        "name": "나이아신아마이드",
+        "benefit": "맑고 균일한 피부 톤 케어에 도움",
+        "tag": "톤 정돈"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 라운드랩 자작나무 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fcdn2.halfclub.com%2Fcdn%2Fproduct%2FSA004426%2FP415700535%2F1_P415700535_basic_1782747383257.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9%20%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4%20%EC%88%98%EB%B6%84%20%EC%84%A0%ED%81%AC%EB%A6%BC%20SPF50%2B%20PA%2B%2B%2B%2B%2050ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-anua-heartleaf-toner",
+    "brand": "아누아",
+    "brandEn": "ANUA",
+    "name": "어성초 77 수딩 토너 250ml",
+    "line": "skincare",
+    "category": "toner",
+    "price": 22500,
+    "volume": "250ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "sensitive",
+      "oily",
+      "combination"
+    ],
+    "concerns": [
+      "soothing",
+      "pores",
+      "hydration"
+    ],
+    "texture": "watery",
+    "finishLabel": "가볍고 산뜻하게 스며드는 진정 워터",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": true,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "약모밀(어성초) 추출물 77%를 담아 민감하고 번들거리기 쉬운 피부에 편안한 진정감을 주는 베스트셀러 토너입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "진정 베스트"
+    ],
+    "ingredients": [
+      {
+        "name": "약모밀 추출물 77%",
+        "benefit": "외부 자극에 민감해진 피부를 편안하게 진정",
+        "tag": "강력 진정"
+      },
+      {
+        "name": "판테놀",
+        "benefit": "수분 손실을 막아 촉촉한 마무리감 유지",
+        "tag": "수분 보호"
+      },
+      {
+        "name": "병풀 추출물",
+        "benefit": "데일리 컨디션 케어와 편안한 피부 결 정돈",
+        "tag": "시카 케어"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 아누아 어성초 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshopping.phinf.naver.net%2Fmain_5738224%2F57382240137.20251026105012.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EC%95%84%EB%88%84%EC%95%84%20%EC%96%B4%EC%84%B1%EC%B4%88%2077%20%EC%88%98%EB%94%A9%20%ED%86%A0%EB%84%88%20250ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-numbuzin-no3-serum",
+    "brand": "넘버즈인",
+    "brandEn": "numbuzin",
+    "name": "3번 보들보들 결 세럼 50ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 28000,
+    "volume": "50ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "dry",
+      "oily"
+    ],
+    "concerns": [
+      "pores",
+      "glow",
+      "hydration"
+    ],
+    "texture": "lotion",
+    "finishLabel": "쫀쫀하게 밀착되어 매끈해지는 피부결",
+    "scentLabel": "은은한 원료 향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "갈락토미세스·비피다 발효 성분을 황금 비율로 배합해 거칠어진 피부 결과 모공 고민을 매끄럽게 정돈해 줍니다.",
+    "tags": [
+      "K-뷰티",
+      "네이버 베스트",
+      "결·모공 케어"
+    ],
+    "ingredients": [
+      {
+        "name": "비피다 발효 용해물 42%",
+        "benefit": "피부 바탕 컨디션을 탄탄하게 케어",
+        "tag": "탄탄 피부결"
+      },
+      {
+        "name": "갈락토미세스 발효 여과물 21%",
+        "benefit": "칙칙한 피부에 맑은 윤기와 매끄러움 부여",
+        "tag": "광채·결"
+      },
+      {
+        "name": "나이아신아마이드",
+        "benefit": "투명하고 균일한 피부 톤 연출에 도움",
+        "tag": "투명 광채"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 넘버즈인 3번 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fassets.unpa.me%2F64151%3Fwidth%3D128",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%84%98%EB%B2%84%EC%A6%88%EC%9D%B8%203%EB%B2%88%20%EB%B3%B4%EB%93%A4%EB%B3%B4%EB%93%A4%20%EA%B2%B0%20%EC%84%B8%EB%9F%BC%2050ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-numbuzin-no5-serum",
+    "brand": "넘버즈인",
+    "brandEn": "numbuzin",
+    "name": "5번 글루타치온 씨 흔적 앰플 30ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 26000,
+    "volume": "30ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "dry",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration",
+      "barrier"
+    ],
+    "texture": "lotion",
+    "finishLabel": "끈적임 적고 맑게 흡수되는 브라이트닝 앰플",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "글루타치온과 비타민C 유도체·나이아신아마이드 조합으로 칙칙한 피부 톤을 환하고 균일하게 가꾸어 줍니다.",
+    "tags": [
+      "K-뷰티",
+      "광채 베스트",
+      "무향"
+    ],
+    "ingredients": [
+      {
+        "name": "글루타치온",
+        "benefit": "피부 톤을 맑고 생기 있게 케어",
+        "tag": "맑은 톤"
+      },
+      {
+        "name": "나이아신아마이드 5%",
+        "benefit": "잡티 고민 부위를 환하게 정돈",
+        "tag": "브라이트닝"
+      },
+      {
+        "name": "판테놀 5%",
+        "benefit": "비타민 케어 시 건조함 없이 편안한 보습 유지",
+        "tag": "순한 보습"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 넘버즈인 5번 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fthumbnail.coupangcdn.com%2Fthumbnails%2Fremote%2F492x492ex%2Fimage%2Fvendor_inventory%2F7d77%2Fbb24cb64052954a5fffdea3617f7237e1255373a02ced3ec51f2eda6e7fe.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%84%98%EB%B2%84%EC%A6%88%EC%9D%B8%205%EB%B2%88%20%EA%B8%80%EB%A3%A8%ED%83%80%EC%B9%98%EC%98%A8%20%EC%94%A8%20%ED%9D%94%EC%A0%81%20%EC%95%B0%ED%94%8C%2030ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-goodal-vitac-serum",
+    "brand": "구달",
+    "brandEn": "goodal",
+    "name": "청귤 비타C 잡티 케어 세럼 40ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 27000,
+    "volume": "40ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "oily",
+      "dry"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "가볍고 촉촉하게 스며드는 상큼한 젤 세럼",
+    "scentLabel": "상큼한 시트러스 향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": true,
+    "isFragranceFree": false,
+    "isHypoallergenic": true,
+    "summary": "제주 청귤 추출물과 나이아신아마이드를 담아 데일리로 부담 없이 바르기 좋은 한국 스테디셀러 비타민 젤 세럼입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "스테디셀러"
+    ],
+    "ingredients": [
+      {
+        "name": "청귤 추출물 70%",
+        "benefit": "생기 없는 피부에 산뜻한 비타민 활력 전달",
+        "tag": "생기 광채"
+      },
+      {
+        "name": "나이아신아마이드 4%",
+        "benefit": "균일하고 투명한 피부 톤 관리",
+        "tag": "톤 케어"
+      },
+      {
+        "name": "알부틴",
+        "benefit": "칙칙해 보이기 쉬운 피부 결을 화사하게 정돈",
+        "tag": "화사함"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 구달 청귤 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=https%3A%2F%2Fshop-phinf.pstatic.net%2F20260418_181%2F1776446788052I6F1f_JPEG%2F52022595182204674_255311607.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EA%B5%AC%EB%8B%AC%20%EC%B2%AD%EA%B7%A4%20%EB%B9%84%ED%83%80C%20%EC%9E%A1%ED%8B%B0%20%EC%BC%80%EC%96%B4%20%EC%84%B8%EB%9F%BC%2040ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-manyo-bifida-ampoule",
+    "brand": "마녀공장",
+    "brandEn": "ma:nyo",
+    "name": "비피다 바이옴 콤플렉스 앰플 50ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 35000,
+    "volume": "50ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "sensitive"
+    ],
+    "concerns": [
+      "barrier",
+      "hydration",
+      "glow"
+    ],
+    "texture": "lotion",
+    "finishLabel": "영양감 있으면서도 깔끔하게 흡수되는 고농축 앰플",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "비피다 바이옴과 10중 히알루론산이 무너지기 쉬운 피부 수분 장벽을 쫀쫀하게 채워주는 인기 장벽 앰플입니다.",
+    "tags": [
+      "K-뷰티",
+      "장벽 케어",
+      "무향"
+    ],
+    "ingredients": [
+      {
+        "name": "비피다 바이옴 콤플렉스",
+        "benefit": "피부 본연의 보습 장벽을 탄탄하게 유지",
+        "tag": "장벽 강화"
+      },
+      {
+        "name": "10중 히알루론산",
+        "benefit": "크기별 수분 분자가 겉과 속을 촘촘히 보습",
+        "tag": "깊은 보습"
+      },
+      {
+        "name": "프로바이오틱스 5종",
+        "benefit": "피부 밸런스를 건강하고 편안하게 정돈",
+        "tag": "밸런스"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 마녀공장 비피다 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20230429_100%2F1682748281709sFqv7_JPEG%2F11288000527195522_44758715.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%88%EB%85%80%EA%B3%B5%EC%9E%A5%20%EB%B9%84%ED%94%BC%EB%8B%A4%20%EB%B0%94%EC%9D%B4%EC%98%B4%20%EC%BD%A4%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%95%B0%ED%94%8C%2050ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-cosrx-snail-essence",
+    "brand": "코스알엑스",
+    "brandEn": "COSRX",
+    "name": "어드밴스드 스네일 96 뮤신 파워 에센스 100ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 21000,
+    "volume": "100ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "sensitive",
+      "combination"
+    ],
+    "concerns": [
+      "hydration",
+      "barrier",
+      "soothing"
+    ],
+    "texture": "lotion",
+    "finishLabel": "쫀득한 수분광이 감도는 깊은 보습 마무리",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "달팽이 점액 여과물 96%를 담아 속당김이 심한 피부에 깊은 보습감과 매끈한 윤기를 채워주는 글로벌 K-뷰티 대표작입니다.",
+    "tags": [
+      "K-뷰티",
+      "글로벌 베스트",
+      "무향"
+    ],
+    "ingredients": [
+      {
+        "name": "달팽이 점액 여과물 96%",
+        "benefit": "건조하고 푸석한 피부에 쫀쫀한 보습과 윤기 전달",
+        "tag": "고보습"
+      },
+      {
+        "name": "소듐하이알루로네이트",
+        "benefit": "수분 증발을 줄여 촉촉한 컨디션 유지",
+        "tag": "속보습"
+      },
+      {
+        "name": "판테놀 · 알란토인",
+        "benefit": "거칠어진 피부 결을 부드럽게 진정",
+        "tag": "진정 보습"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 코스알엑스 어드밴스드 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20240412_126%2F1712926736714216vT_PNG%2F114062625415861223_1185683133.png",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EC%8A%A4%EC%95%8C%EC%97%91%EC%8A%A4%20%EC%96%B4%EB%93%9C%EB%B0%B4%EC%8A%A4%EB%93%9C%20%EC%8A%A4%EB%84%A4%EC%9D%BC%2096%20%EB%AE%A4%EC%8B%A0%20%ED%8C%8C%EC%9B%8C%20%EC%97%90%EC%84%BC%EC%8A%A4%20100ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-dalba-mist-serum",
+    "brand": "달바",
+    "brandEn": "d'Alba",
+    "name": "화이트 트러플 퍼스트 스프레이 세럼 100ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 29000,
+    "volume": "100ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "watery",
+    "finishLabel": "안개처럼 곱게 분사되는 은은한 수분 오일광",
+    "scentLabel": "시그니처 시트러스 플로럴 향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": true,
+    "isFragranceFree": false,
+    "isHypoallergenic": true,
+    "summary": "세안 직후나 메이크업 전후 간편하게 뿌려 속광과 보습을 채워주는 이탈리아 비건 인증 승무원 미스트 세럼입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "네이버 베스트"
+    ],
+    "ingredients": [
+      {
+        "name": "화이트 트러플 추출물",
+        "benefit": "피부에 풍부한 영양감과 은은한 광채 부여",
+        "tag": "프리미엄 광채"
+      },
+      {
+        "name": "아보카도 오일",
+        "benefit": "수분 증발을 막아주는 가벼운 보습막 형성",
+        "tag": "윤기 보습"
+      },
+      {
+        "name": "토코페롤 (비타민 E)",
+        "benefit": "피부 컨디션을 생기 있고 탄탄하게 케어",
+        "tag": "항산화 보습"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 달바 화이트 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20260102_244%2F1767365381357m2oCi_JPEG%2F118062906379213368_1152507778.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%8B%AC%EB%B0%94%20%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%8A%B8%EB%9F%AC%ED%94%8C%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%94%84%EB%A0%88%EC%9D%B4%20%EC%84%B8%EB%9F%BC%20100ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-mediheal-madeca-pad",
+    "brand": "메디힐",
+    "brandEn": "MEDIHEAL",
+    "name": "마데카소사이드 흔적 패드 100매",
+    "line": "skincare",
+    "category": "toner",
+    "price": 24000,
+    "volume": "100매",
+    "paoMonths": 12,
+    "skinTypes": [
+      "sensitive",
+      "combination",
+      "oily"
+    ],
+    "concerns": [
+      "soothing",
+      "glow",
+      "hydration"
+    ],
+    "texture": "watery",
+    "finishLabel": "촉촉한 에센스가 듬뿍 담긴 팩토·닦토 겸용",
+    "scentLabel": "은은한 허브 향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": true,
+    "isFragranceFree": false,
+    "isHypoallergenic": true,
+    "summary": "넓은 비건 거즈 패드에 마데카소사이드 에센스를 가득 담아 아침 3분 스킨팩으로 활용하기 좋은 올리브영·네이버 1위 패드입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "네이버 베스트"
+    ],
+    "ingredients": [
+      {
+        "name": "마데카소사이드",
+        "benefit": "예민해진 피부 컨디션을 빠르게 진정 케어",
+        "tag": "진정 패드"
+      },
+      {
+        "name": "나이아신아마이드",
+        "benefit": "칙칙해진 피부 톤을 맑게 정돈",
+        "tag": "맑은 톤"
+      },
+      {
+        "name": "병풀 추출물",
+        "benefit": "수분과 진정을 동시에 채워주는 데일리 원료",
+        "tag": "시카 수분"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 메디힐 마데카소사이드 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fimage.msscdn.net%2Fimages%2Fgoods_img%2F20230620%2F3372834%2F3372834_16873103694450_500.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%A9%94%EB%94%94%ED%9E%90%20%EB%A7%88%EB%8D%B0%EC%B9%B4%EC%86%8C%EC%82%AC%EC%9D%B4%EB%93%9C%20%ED%9D%94%EC%A0%81%20%ED%8C%A8%EB%93%9C%20100%EB%A7%A4",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-wellage-hyaluronic-ampoule",
+    "brand": "웰라쥬",
+    "brandEn": "WELLAGE",
+    "name": "리얼 히알루로닉 블루 100 앰플 75ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 23000,
+    "volume": "75ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "sensitive",
+      "oily"
+    ],
+    "concerns": [
+      "hydration",
+      "soothing"
+    ],
+    "texture": "watery",
+    "finishLabel": "물처럼 산뜻하게 스며들어 속건조를 잡는 수분감",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "순도 100% 히알루론산과 9중 멀티 히알루론산이 겉돌지 않고 피부 속까지 촘촘하게 수분을 채워주는 대용량 수분 앰플입니다.",
+    "tags": [
+      "K-뷰티",
+      "속건조 추천",
+      "무향·저자극"
+    ],
+    "ingredients": [
+      {
+        "name": "9중 멀티 히알루론산",
+        "benefit": "분자 크기별 다층 수분 레이어링 보습",
+        "tag": "9중 속보습"
+      },
+      {
+        "name": "판테놀",
+        "benefit": "수분 장벽 보호 및 편안한 진정감",
+        "tag": "수분 잠금"
+      },
+      {
+        "name": "사카라이드 아이소머레이트",
+        "benefit": "촉촉한 수분 지속력을 오래 유지",
+        "tag": "지속 보습"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 웰라쥬 리얼 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20260725_238%2F17849709066174sopE_PNG%2F119103754371750415_321024051.png",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EC%9B%B0%EB%9D%BC%EC%A5%AC%20%EB%A6%AC%EC%96%BC%20%ED%9E%88%EC%95%8C%EB%A3%A8%EB%A1%9C%EB%8B%89%20%EB%B8%94%EB%A3%A8%20100%20%EC%95%B0%ED%94%8C%2075ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-parnell-cicamanu-serum",
+    "brand": "파넬",
+    "brandEn": "Parnell",
+    "name": "시카마누 92 세럼 30ml",
+    "line": "skincare",
+    "category": "serum",
+    "price": 28000,
+    "volume": "30ml",
+    "paoMonths": 12,
+    "skinTypes": [
+      "sensitive",
+      "dry",
+      "combination"
+    ],
+    "concerns": [
+      "soothing",
+      "barrier",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "쫀쫀하면서도 답답함 없는 편안한 진정 보습막",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "summary": "병풀 추출물과 뉴질랜드 마누카 꿀 추출물을 배합해 민감하고 건조한 피부에 순한 진정 보습을 전하는 인기 시카 세럼입니다.",
+    "tags": [
+      "K-뷰티",
+      "민감성 추천",
+      "무향"
+    ],
+    "ingredients": [
+      {
+        "name": "시카마누 바이옴",
+        "benefit": "병풀과 마누카 꿀 시너지로 편안한 피부 진정",
+        "tag": "민감 진정"
+      },
+      {
+        "name": "세라마이드 NP",
+        "benefit": "건조한 피부의 수분 장벽 유지에 도움",
+        "tag": "장벽 보습"
+      },
+      {
+        "name": "피토스핑고신",
+        "benefit": "예민한 피부 결을 매끄럽게 정돈",
+        "tag": "컨디션 케어"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 세안 후 파넬 시카마누 단계에서 적당량을 가볍게 흡수시켜 주세요.",
+      "pmStep": "저녁 스킨케어 시 피부 컨디션에 따라 1~2회 덧발라 수분·진정 케어를 마무리해 주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-roundlab-dokdo-toner",
+        "kr-roundlab-birch-sun",
+        "kr-wellage-hyaluronic-ampoule"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20260726_194%2F17849937754786booO_JPEG%2F10528712726_main.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%ED%8C%8C%EB%84%AC%20%EC%8B%9C%EC%B9%B4%EB%A7%88%EB%88%84%2092%20%EC%84%B8%EB%9F%BC%2030ml",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C68B77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-hera-black-cushion",
+    "brand": "헤라",
+    "brandEn": "HERA",
+    "name": "블랙 쿠션 파운데이션 SPF34 PA++ 21N1 바닐라",
+    "line": "makeup",
+    "category": "base",
+    "price": 66000,
+    "volume": "15g + 리필 15g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "oily"
+    ],
+    "concerns": [
+      "pores",
+      "glow"
+    ],
+    "texture": "lotion",
+    "finishLabel": "얇고 가볍게 초밀착되는 고급 세미매트",
+    "scentLabel": "은은한 시그니처 플로럴 향",
+    "personalColors": [
+      "neutral",
+      "summer-cool",
+      "spring-warm",
+      "autumn-warm",
+      "winter-cool"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#EED6C4",
+    "shadeName": "21N1 바닐라 (뉴트럴 아이보리)",
+    "summary": "한 번의 터치로 모공과 피부 결을 얇게 커버하고 오후까지 다크닝 없이 깔끔하게 유지되는 한국 프리미엄 쿠션 1위 제품입니다.",
+    "tags": [
+      "K-뷰티",
+      "백화점 베스트",
+      "초밀착 지속력"
+    ],
+    "ingredients": [
+      {
+        "name": "마그네핏 파우더",
+        "benefit": "피부에 얇고 촘촘하게 밀착되어 무너짐 최소화",
+        "tag": "24H 밀착"
+      },
+      {
+        "name": "플라워 스킨 컨디셔닝",
+        "benefit": "세미매트 제형이지만 속당김을 줄여 편안한 피팅",
+        "tag": "편안한 매트"
+      },
+      {
+        "name": "자외선 차단 필터 SPF34",
+        "benefit": "데일리 외출 시 가벼운 자외선 방어 보조",
+        "tag": "데일리 UV"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fassets.unpa.me%2F1504980",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%ED%97%A4%EB%9D%BC%20%EB%B8%94%EB%9E%99%20%EC%BF%A0%EC%85%98%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20SPF34%20PA%2B%2B%2021N1%20%EB%B0%94%EB%8B%90%EB%9D%BC",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#EED6C4",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-jsm-nuder-cushion",
+    "brand": "정샘물",
+    "brandEn": "JUNG SAEM MOOL",
+    "name": "에센셜 스킨 누더 쿠션 페어 라이트",
+    "line": "makeup",
+    "category": "base",
+    "price": 45000,
+    "volume": "14g + 리필 14g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "내 피부처럼 자연스럽게 빛나는 은은한 윤광",
+    "scentLabel": "은은한 파우더리 향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "neutral",
+      "autumn-warm"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#F0D9C8",
+    "shadeName": "페어 라이트 (맑은 19~21호)",
+    "summary": "메이크업 아티스트 노하우를 담아 들뜸 없이 촉촉하고 맑은 피부 표현을 완성해 주는 건성·수부지 인생 쿠션입니다.",
+    "tags": [
+      "K-뷰티",
+      "아티스트 브랜드",
+      "윤광 쿠션"
+    ],
+    "ingredients": [
+      {
+        "name": "휴-밸런싱 파우더",
+        "benefit": "시간이 지나도 칙칙함 없이 화사한 피부 톤 유지",
+        "tag": "맑은 톤업"
+      },
+      {
+        "name": "스킨 피팅 폴리머",
+        "benefit": "건조한 피부에도 들뜸 없이 얇게 밀착",
+        "tag": "촉촉 밀착"
+      },
+      {
+        "name": "보습 에센스 성분",
+        "benefit": "은은한 윤광과 편안한 보습감 제공",
+        "tag": "윤광 피니시"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=https%3A%2F%2Fshop-phinf.pstatic.net%2F20260212_88%2F177086875737977D3q_PNG%2F105001578510234322_754823959.png",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EC%A0%95%EC%83%98%EB%AC%BC%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%8A%A4%ED%82%A8%20%EB%88%84%EB%8D%94%20%EC%BF%A0%EC%85%98%20%ED%8E%98%EC%96%B4%20%EB%9D%BC%EC%9D%B4%ED%8A%B8",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#F0D9C8",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-clio-killcover-cushion",
+    "brand": "클리오",
+    "brandEn": "CLIO",
+    "name": "킬 커버 파운웨어 쿠션 디 오리지널 21C 란제리",
+    "line": "makeup",
+    "category": "base",
+    "price": 36000,
+    "volume": "15g + 리필 15g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "oily"
+    ],
+    "concerns": [
+      "pores",
+      "glow"
+    ],
+    "texture": "lotion",
+    "finishLabel": "가볍고 얇게 커버되는 에어리 새틴 피니시",
+    "scentLabel": "무향에 가까운 은은한 향",
+    "personalColors": [
+      "summer-cool",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#F1D4C7",
+    "shadeName": "21C 란제리 (화사한 핑크 베이지)",
+    "summary": "커버력은 탄탄하면서 두껍지 않은 얇은 새틴 피니시로 깔끔한 피부 표현을 완성하는 올리브영·네이버 대표 쿠션입니다.",
+    "tags": [
+      "K-뷰티",
+      "네이버 베스트",
+      "새틴 커버"
+    ],
+    "ingredients": [
+      {
+        "name": "초미세 커버 파우더",
+        "benefit": "모공과 잡티를 뭉침 없이 균일하게 커버",
+        "tag": "깔끔 커버"
+      },
+      {
+        "name": "세미 새틴 바인더",
+        "benefit": "번들거림을 잡아주며 깔끔한 결 유지",
+        "tag": "롱래스팅"
+      },
+      {
+        "name": "보습 폴리머",
+        "benefit": "건조한 부위 끼임 없이 매끄러운 밀착",
+        "tag": "매끈 피팅"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fcf.product-image.s.zigzag.kr%2Foriginal%2Fd%2F2025%2F2%2F24%2F12468_202502241446510996_97261.jpeg%3Fwidth%3D720%26height%3D720%26quality%3D80%26format%3Djpeg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%ED%81%B4%EB%A6%AC%EC%98%A4%20%ED%82%AC%20%EC%BB%A4%EB%B2%84%20%ED%8C%8C%EC%9A%B4%EC%9B%A8%EC%96%B4%20%EC%BF%A0%EC%85%98%20%EB%94%94%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%2021C%20%EB%9E%80%EC%A0%9C%EB%A6%AC",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#F1D4C7",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-banilaco-white-cushion",
+    "brand": "바닐라코",
+    "brandEn": "BANILA CO",
+    "name": "커버리셔스 얼티밋 화이트 쿠션 21 로제",
+    "line": "makeup",
+    "category": "base",
+    "price": 34000,
+    "volume": "14g + 리필 14g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "oily",
+      "dry"
+    ],
+    "concerns": [
+      "pores",
+      "glow"
+    ],
+    "texture": "lotion",
+    "finishLabel": "보송하면서도 맑게 정돈되는 세미매트",
+    "scentLabel": "은은한 플로럴 향",
+    "personalColors": [
+      "summer-cool",
+      "winter-cool",
+      "spring-warm",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#F2D8CC",
+    "shadeName": "21 로제 (생기 핑크 아이보리)",
+    "summary": "화사한 상아빛 톤 보정과 촘촘한 모공 커버로 깔끔한 데일리 베이스를 연출해 주는 화이트 쿠션 베스트셀러입니다.",
+    "tags": [
+      "K-뷰티",
+      "화사한 톤업",
+      "네이버 베스트"
+    ],
+    "ingredients": [
+      {
+        "name": "화이트 트러플 에센스",
+        "benefit": "건조함 없이 맑고 화사한 피부 톤 연출",
+        "tag": "화사한 톤"
+      },
+      {
+        "name": "얼티밋 피팅 파우더",
+        "benefit": "가볍고 균일하게 피부 결 밀착",
+        "tag": "가벼운 커버"
+      },
+      {
+        "name": "유분 컨트롤 미네랄",
+        "benefit": "오후 번들거림을 깔끔하게 정돈",
+        "tag": "보송 지속"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20240726_71%2F1721980248425NuvxA_PNG%2F38986742219529836_1970546604.png",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%B0%94%EB%8B%90%EB%9D%BC%EC%BD%94%20%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%85%94%EC%8A%A4%20%EC%96%BC%ED%8B%B0%EB%B0%8B%20%ED%99%94%EC%9D%B4%ED%8A%B8%20%EC%BF%A0%EC%85%98%2021%20%EB%A1%9C%EC%A0%9C",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#F2D8CC",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-romand-juicy-figfig",
+    "brand": "롬앤",
+    "brandEn": "rom&nd",
+    "name": "더 쥬시 래스팅 틴트 06 피그피그",
+    "line": "makeup",
+    "category": "lip",
+    "price": 13000,
+    "volume": "3.5g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "맑은 탕후루 광택이 올라오는 유리알 글로우",
+    "scentLabel": "달콤한 과일 향",
+    "personalColors": [
+      "summer-cool",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#B86A78",
+    "shadeName": "06 피그피그 (뮤트 쿨 무화과 로즈)",
+    "summary": "여쿨·뉴트럴 톤의 정석 MLBB 무화과 로즈 컬러에 투명한 광택이 오래 유지되는 한국 국민 글로우 틴트입니다.",
+    "tags": [
+      "K-뷰티",
+      "여쿨 정석",
+      "네이버 베스트"
+    ],
+    "ingredients": [
+      {
+        "name": "투명 글로스 오일 콤플렉스",
+        "benefit": "시간이 지날수록 맑은 광택막이 올라오는 립 연출",
+        "tag": "유리알 광택"
+      },
+      {
+        "name": "과일 유래 보습 추출물",
+        "benefit": "각질 부각 없이 촉촉한 입술 컨디션 유지",
+        "tag": "촉촉 보습"
+      },
+      {
+        "name": "클리어 틴팅 피그먼트",
+        "benefit": "본연의 컬러 그대로 얼룩 없이 균일하게 착색",
+        "tag": "맑은 착색"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fi.pinimg.com%2Foriginals%2F5b%2F16%2F2f%2F5b162fc1811355f27d25d3003a552e55.png",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%A1%AC%EC%95%A4%20%EB%8D%94%20%EC%A5%AC%EC%8B%9C%20%EB%9E%98%EC%8A%A4%ED%8C%85%20%ED%8B%B4%ED%8A%B8%2006%20%ED%94%BC%EA%B7%B8%ED%94%BC%EA%B7%B8",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#B86A78",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-romand-juicy-nucadamia",
+    "brand": "롬앤",
+    "brandEn": "rom&nd",
+    "name": "더 쥬시 래스팅 틴트 23 누카다미아",
+    "line": "makeup",
+    "category": "lip",
+    "price": 13000,
+    "volume": "3.5g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "분위기 있는 맑은 광택의 데일리 누드 브라운",
+    "scentLabel": "달콤한 과일 향",
+    "personalColors": [
+      "autumn-warm",
+      "spring-warm",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#B56859",
+    "shadeName": "23 누카다미아 (부드러운 로지 누드 브라운)",
+    "summary": "웜톤 데일리 립으로 빠지지 않는 차분한 로지 브라운 컬러에 부담 없는 투명 광택을 더한 스테디셀러 틴트입니다.",
+    "tags": [
+      "K-뷰티",
+      "갈웜 정석",
+      "데일리 MLBB"
+    ],
+    "ingredients": [
+      {
+        "name": "글로우 코팅 오일",
+        "benefit": "끈적임 적고 맑은 수분 광택 레이어 형성",
+        "tag": "맑은 광택"
+      },
+      {
+        "name": "식물성 스쿠알란",
+        "benefit": "건조한 입술을 편안하고 매끈하게 감싸줌",
+        "tag": "입술 보습"
+      },
+      {
+        "name": "내추럴 로지 피그먼트",
+        "benefit": "민낯에도 자연스럽게 어우러지는 데일리 발색",
+        "tag": "데일리 발색"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fd33ur1yh5ph6b5.cloudfront.net%2Fb59af6f8-4b1b-4ad2-a29c-364e9e439ea1",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%A1%AC%EC%95%A4%20%EB%8D%94%20%EC%A5%AC%EC%8B%9C%20%EB%9E%98%EC%8A%A4%ED%8C%85%20%ED%8B%B4%ED%8A%B8%2023%20%EB%88%84%EC%B9%B4%EB%8B%A4%EB%AF%B8%EC%95%84",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#B56859",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-peripera-glowy-rose",
+    "brand": "페리페라",
+    "brandEn": "peripera",
+    "name": "잉크 무드 글로이 틴트 03 맘찍로즈",
+    "line": "makeup",
+    "category": "lip",
+    "price": 11000,
+    "volume": "4g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "탱글하고 청초하게 빛나는 수분 광택 틴트",
+    "scentLabel": "은은한 스위트 향",
+    "personalColors": [
+      "summer-cool",
+      "spring-warm",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#C87584",
+    "shadeName": "03 맘찍로즈 (청초한 데일리 로즈)",
+    "summary": "가성비와 발색을 모두 잡아 꾸준히 1위를 지키는 청초한 데일리 로즈 글로우 틴트입니다.",
+    "tags": [
+      "K-뷰티",
+      "가성비 베스트",
+      "수분 광택"
+    ],
+    "ingredients": [
+      {
+        "name": "트리플 레이어 글로우 오일",
+        "benefit": "입술 주름 사이를 매끄럽게 메워 탱글한 광택 연출",
+        "tag": "탱글 글로우"
+      },
+      {
+        "name": "백합 · 위치하젤 추출물",
+        "benefit": "촉촉하고 편안한 입술 보습감 제공",
+        "tag": "수분 케어"
+      },
+      {
+        "name": "클리어 컬러 피그먼트",
+        "benefit": "덧발라도 탁해지지 않는 맑은 장밋빛 발색",
+        "tag": "투명 발색"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/sunny/?type=b150&src=https%3A%2F%2Fi.pinimg.com%2F736x%2F2b%2F78%2Fb0%2F2b78b07795ed53a1f7fb09f3e13b0638.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%ED%8E%98%EB%A6%AC%ED%8E%98%EB%9D%BC%20%EC%9E%89%ED%81%AC%20%EB%AC%B4%EB%93%9C%20%EA%B8%80%EB%A1%9C%EC%9D%B4%20%ED%8B%B4%ED%8A%B8%2003%20%EB%A7%98%EC%B0%8D%EB%A1%9C%EC%A6%88",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C87584",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-amuse-jelfit-seoulgirl",
+    "brand": "어뮤즈",
+    "brandEn": "AMUSE",
+    "name": "젤핏 틴트 06 서울 걸",
+    "line": "makeup",
+    "category": "lip",
+    "price": 20000,
+    "volume": "3.8g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "탱글한 젤리막이 밀착되는 12시간 비건 글로우",
+    "scentLabel": "은은한 복숭아 향",
+    "personalColors": [
+      "summer-cool",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": true,
+    "isFragranceFree": false,
+    "isHypoallergenic": true,
+    "swatchHex": "#C46C88",
+    "shadeName": "06 서울 걸 (세련된 모브 핑크)",
+    "summary": "프랑스 이브 비건 인증을 받은 탱글한 젤리 광택 틴트로, 쿨톤 얼굴을 화사하게 밝혀주는 모브 핑크 대표 컬러입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "쿨톤 인기"
+    ],
+    "ingredients": [
+      {
+        "name": "8중 히알루론산",
+        "benefit": "입술 속까지 촉촉하게 채워 건조함 방지",
+        "tag": "촉촉 립케어"
+      },
+      {
+        "name": "복숭아 추출물 · 비타민 E",
+        "benefit": "부드럽고 매끄러운 입술 컨디션 유지",
+        "tag": "비건 보습"
+      },
+      {
+        "name": "트리플 젤리 핏 시스템",
+        "benefit": "끈적임 없이 도톰한 광택막 지속",
+        "tag": "젤리 광택"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=https%3A%2F%2Fshop-phinf.pstatic.net%2F20251223_135%2F1766474310885a2fEg_JPEG%2FBLMG2247.png",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EC%96%B4%EB%AE%A4%EC%A6%88%20%EC%A0%A4%ED%95%8F%20%ED%8B%B4%ED%8A%B8%2006%20%EC%84%9C%EC%9A%B8%20%EA%B1%B8",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#C46C88",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-laka-fruity-humming",
+    "brand": "라카",
+    "brandEn": "Laka",
+    "name": "프루티 글램 틴트 103 허밍",
+    "line": "makeup",
+    "category": "lip",
+    "price": 15000,
+    "volume": "4.5g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "과즙처럼 맑고 투명한 데일리 비건 광택",
+    "scentLabel": "상큼한 과즙 향",
+    "personalColors": [
+      "spring-warm",
+      "neutral",
+      "autumn-warm"
+    ],
+    "isVegan": true,
+    "isFragranceFree": false,
+    "isHypoallergenic": true,
+    "swatchHex": "#D07D77",
+    "shadeName": "103 허밍 (부드러운 뉴트럴 피치 로즈)",
+    "summary": "10가지 비타민 과즙 성분을 담은 100% 비건 포뮬러로, 웜·뉴트럴 누구나 실패 없이 바르기 좋은 청순 피치 로즈 컬러입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "봄웜·뉴트럴 추천"
+    ],
+    "ingredients": [
+      {
+        "name": "10종 과즙 비타민 콤플렉스",
+        "benefit": "입술에 생기 있고 촉촉한 보습감 전달",
+        "tag": "과즙 보습"
+      },
+      {
+        "name": "고굴절 글로우 오일",
+        "benefit": "가볍고 투명한 유리알 광택 완성",
+        "tag": "투명 광택"
+      },
+      {
+        "name": "비건 롱스테이 피그먼트",
+        "benefit": "첫 발색 그대로 맑게 유지되는 컬러감",
+        "tag": "맑은 지속력"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=https%3A%2F%2Fshop-phinf.pstatic.net%2F20260702_197%2F1782975006609oSa5e_JPEG%2F26344785586790177_560044107.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EC%B9%B4%20%ED%94%84%EB%A3%A8%ED%8B%B0%20%EA%B8%80%EB%9E%A8%20%ED%8B%B4%ED%8A%B8%20103%20%ED%97%88%EB%B0%8D",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#D07D77",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-fwee-puddingpot-skirt",
+    "brand": "퓌",
+    "brandEn": "fwee",
+    "name": "립앤치크 블러리 푸딩팟 PK02 스커트",
+    "line": "makeup",
+    "category": "cheek",
+    "price": 22000,
+    "volume": "5g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "combination",
+      "oily",
+      "dry"
+    ],
+    "concerns": [
+      "pores",
+      "glow"
+    ],
+    "texture": "lotion",
+    "finishLabel": "푸딩처럼 폭신하게 녹아 보송하게 블러링",
+    "scentLabel": "무향에 가까운 은은한 향",
+    "personalColors": [
+      "summer-cool",
+      "spring-warm",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": false,
+    "isHypoallergenic": false,
+    "swatchHex": "#E394A4",
+    "shadeName": "PK02 스커트 (사랑스러운 쿨 베리 핑크)",
+    "summary": "립과 치크에 모두 손가락으로 톡톡 블렌딩할 수 있는 말랑한 푸딩 제형으로, 모공과 주름을 뽀얗게 블러 처리해 줍니다.",
+    "tags": [
+      "K-뷰티",
+      "SNS 화제템",
+      "립앤치크 멀티"
+    ],
+    "ingredients": [
+      {
+        "name": "블러리 엘라스토머 겔",
+        "benefit": "입술 주름과 볼 모공을 뽀얗게 메워주는 블러링 효과",
+        "tag": "모공 블러"
+      },
+      {
+        "name": "아가베 블루 추출물",
+        "benefit": "보송한 제형이지만 퍽퍽하지 않고 촉촉하게 밀착",
+        "tag": "편안한 블러"
+      },
+      {
+        "name": "시어버터 보습 성분",
+        "benefit": "부드러운 발림성과 뭉침 없는 그라데이션 연출",
+        "tag": "스무딩 발색"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=https%3A%2F%2Fshop-phinf.pstatic.net%2F20250723_284%2F1753275624425uSi9E_JPEG%2F24060770572666539_2131335804.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%ED%93%8C%20%EB%A6%BD%EC%95%A4%EC%B9%98%ED%81%AC%20%EB%B8%94%EB%9F%AC%EB%A6%AC%20%ED%91%B8%EB%94%A9%ED%8C%9F%20PK02%20%EC%8A%A4%EC%BB%A4%ED%8A%B8",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#E394A4",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-hince-radiance-balm",
+    "brand": "힌스",
+    "brandEn": "hince",
+    "name": "트루 디멘션 래디언스 밤 클리어",
+    "line": "makeup",
+    "category": "cheek",
+    "price": 29000,
+    "volume": "10g",
+    "paoMonths": 12,
+    "skinTypes": [
+      "dry",
+      "combination"
+    ],
+    "concerns": [
+      "glow",
+      "hydration"
+    ],
+    "texture": "gel",
+    "finishLabel": "속부터 차오르는 듯한 맑은 유리알 물광 하이라이트",
+    "scentLabel": "무향",
+    "personalColors": [
+      "spring-warm",
+      "summer-cool",
+      "autumn-warm",
+      "winter-cool",
+      "neutral"
+    ],
+    "isVegan": false,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "swatchHex": "#F3DDD5",
+    "shadeName": "TP001 클리어 (투명 물광 밤)",
+    "summary": "광대와 콧등에 톡톡 두드리면 인위적인 펄 없이 맑고 촉촉한 물광 입체감을 살려주는 힌스 시그니처 멀티 밤입니다.",
+    "tags": [
+      "K-뷰티",
+      "물광 하이라이터",
+      "무향"
+    ],
+    "ingredients": [
+      {
+        "name": "투명 모이스처 오일 밤",
+        "benefit": "베이스 까짐을 줄이고 맑은 물광 광택 표현",
+        "tag": "유리알 물광"
+      },
+      {
+        "name": "식물성 보습 오일",
+        "benefit": "건조한 볼 부위에 촉촉한 윤기 레이어링",
+        "tag": "윤기 보습"
+      },
+      {
+        "name": "소프트 멜팅 왁스",
+        "benefit": "체온에 부드럽게 녹아 자연스럽게 블렌딩",
+        "tag": "스무스 피팅"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20240402_264%2F1712060818821FCW62_JPEG%2F113196717518735949_1501073649.jpeg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%ED%9E%8C%EC%8A%A4%20%ED%8A%B8%EB%A3%A8%20%EB%94%94%EB%A9%98%EC%85%98%20%EB%9E%98%EB%94%94%EC%96%B8%EC%8A%A4%20%EB%B0%A4%20%ED%81%B4%EB%A6%AC%EC%96%B4",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#F3DDD5",
+      "bottleTint": "#F3ECE2"
+    }
+  },
+  {
+    "id": "kr-dasique-cool-cheek",
+    "brand": "데이지크",
+    "brandEn": "dasique",
+    "name": "블렌딩 무드 치크 02 쿨 블렌딩",
+    "line": "makeup",
+    "category": "cheek",
+    "price": 26000,
+    "volume": "10.4g",
+    "paoMonths": 24,
+    "skinTypes": [
+      "oily",
+      "combination",
+      "dry"
+    ],
+    "concerns": [
+      "pores",
+      "glow"
+    ],
+    "texture": "lotion",
+    "finishLabel": "수채화처럼 뽀얗게 레이어링되는 4구 파우더 치크",
+    "scentLabel": "무향",
+    "personalColors": [
+      "summer-cool",
+      "winter-cool"
+    ],
+    "isVegan": true,
+    "isFragranceFree": true,
+    "isHypoallergenic": true,
+    "swatchHex": "#E2B4CA",
+    "shadeName": "02 쿨 블렌딩 (라벤더·스트로베리 밀크 4구)",
+    "summary": "4가지 파스텔 쿨톤 컬러를 단독 또는 믹스해 뽀얀 수채화 치크를 완성하는 비건 4구 블러셔 팔레트입니다.",
+    "tags": [
+      "K-뷰티",
+      "비건",
+      "여쿨·겨쿨 치크"
+    ],
+    "ingredients": [
+      {
+        "name": "마이크로 실키 파우더",
+        "benefit": "가루날림을 줄이고 모공을 뽀얗게 정돈",
+        "tag": "뽀얀 블러"
+      },
+      {
+        "name": "수채화 파스텔 피그먼트",
+        "benefit": "여러 번 덧발라도 뭉치지 않는 투명 발색",
+        "tag": "맑은 레이어링"
+      },
+      {
+        "name": "세범 컨트롤 미네랄",
+        "benefit": "유분기를 가볍게 잡아 오래 유지되는 치크",
+        "tag": "보송 지속"
+      }
+    ],
+    "routine": {
+      "amStep": "아침 메이크업 단계에서 소량씩 얇게 레이어링해 자연스러운 톤과 결을 완성해 주세요.",
+      "pmStep": "외출 후 클렌징 워터·오일로 꼼꼼하게 세안해 피부 노폐물을 깔끔하게 비워주세요.",
+      "tip": "처음 사용하는 제품은 턱선이나 손등에 소량 테스트한 뒤 마이 파우치 피부 컨디션 로그에 사용감을 기록해 보세요.",
+      "layeringNote": "네이버 쇼핑 인기 한국 화장품 데이터 기반의 비의료 뷰티 큐레이션 가이드입니다.",
+      "pairWithIds": [
+        "kr-hera-black-cushion",
+        "kr-romand-juicy-figfig",
+        "kr-fwee-puddingpot-skirt"
+      ]
+    },
+    "imageUrl": "https://search.pstatic.net/common/?type=b150&src=http%3A%2F%2Fshop1.phinf.naver.net%2F20230724_281%2F1690181101772lIGdk_JPEG%2F6d5c360c-4a43-4dab-ac9d-43db57f3a07b.jpg",
+    "storeSearchUrl": "https://search.shopping.naver.com/search/all?query=%EB%8D%B0%EC%9D%B4%EC%A7%80%ED%81%AC%20%EB%B8%94%EB%A0%8C%EB%94%A9%20%EB%AC%B4%EB%93%9C%20%EC%B9%98%ED%81%AC%2002%20%EC%BF%A8%20%EB%B8%94%EB%A0%8C%EB%94%A9",
+    "visualPalette": {
+      "bg": "#FAF7F2",
+      "accent": "#E2B4CA",
+      "bottleTint": "#F3ECE2"
+    }
+  }
+]

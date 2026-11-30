@@ -14,6 +14,7 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
+import { NaverBlogReviewsCard } from '../components/NaverBlogReviewsCard';
 import { NaverProductTrendCard } from '../components/NaverProductTrendCard';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
@@ -143,10 +144,10 @@ export function DetailPage({
       )}
 
       {/* 2-Column Editorial Showcase */}
-      <section className="bg-white border border-hairline rounded-2xl shadow-editorial p-5 sm:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="bg-white border border-hairline rounded-2xl shadow-editorial p-4 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Left: Large Visual + 4-Cell Spec Grid */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-5 min-w-0 space-y-4">
             <ProductVisual product={product} size="lg" showSwatch />
 
             <div className="grid grid-cols-2 gap-3">
@@ -180,7 +181,7 @@ export function DetailPage({
           </div>
 
           {/* Right: Editorial Details & CTAs */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               {/* Match Badge + Clean Tags */}
               <div className="flex flex-wrap items-center gap-2">
@@ -451,6 +452,13 @@ export function DetailPage({
         name={product.name}
         line={product.line}
         naverShoppingUrl={report.naverShoppingUrl}
+      />
+
+      {/* Live NAVER Blog Real User Reviews */}
+      <NaverBlogReviewsCard
+        brand={product.brand}
+        name={product.name}
+        line={product.line}
       />
 
       {/* Section 1: Key Cosmetic Ingredients Highlight */}

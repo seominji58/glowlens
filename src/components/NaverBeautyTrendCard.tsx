@@ -76,7 +76,7 @@ export function NaverBeautyTrendCard({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {trend.items.map((item) => {
           const accent = getAccentClasses(item.id);
           const isUp = item.wowPercent >= 0;
@@ -86,14 +86,14 @@ export function NaverBeautyTrendCard({
               key={item.id}
               type="button"
               onClick={() => onSelectCategoryShortcut(item.id)}
-              className="group text-left p-3.5 rounded-xl bg-ivory/75 hover:bg-ivory border border-hairline hover:border-rosegold/50 transition-all space-y-2.5"
+              className="group min-w-0 text-left p-3.5 rounded-xl bg-ivory/75 hover:bg-ivory border border-hairline hover:border-rosegold/50 transition-all space-y-2.5"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${accent.pill}`}>
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${accent.pill}`}>
                   {item.title}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-0.5 text-[11px] font-semibold ${
+                  className={`inline-flex items-center gap-0.5 text-[11px] font-semibold whitespace-nowrap ${
                     isUp ? 'text-sage-deep' : 'text-charcoal-muted'
                   }`}
                 >

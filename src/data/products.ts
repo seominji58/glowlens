@@ -1,3 +1,4 @@
+import naverKbeautyCatalog from './naverKbeautyCatalog.json';
 import sephoraCatalog from './sephoraCatalog.json';
 import type {
   BeautyConcern,
@@ -171,10 +172,14 @@ export const PRESET_THEMES: {
 ];
 
 /**
- * 299 official Sephora studio-packshot products (193 skincare + 106 makeup)
- * sourced from the Hugging Face public Sephora beauty catalog dataset.
+ * Korean-curated beauty catalog:
+ * - Korean Naver Shopping bestsellers (24 iconic K-Beauty items)
+ * - Familiar K-Beauty & Korean department-store brands (110 studio packshots)
  */
-export const BEAUTY_PRODUCTS: BeautyProduct[] = sephoraCatalog as BeautyProduct[];
+export const BEAUTY_PRODUCTS: BeautyProduct[] = [
+  ...(naverKbeautyCatalog as BeautyProduct[]),
+  ...(sephoraCatalog as BeautyProduct[]),
+];
 
 export const INITIAL_POUCH_ITEMS: PouchItem[] = [
   {

@@ -1,15 +1,18 @@
 /**
  * Vercel Serverless Function: /api/naver-insight
- * NAVER Cloud Platform - NAVER API HUB 프록시
- * - mode=categories : 쇼핑인사이트 (화장품 스킨케어 / 색조메이크업 / 선케어 8주 추이)
- * - mode=product    : 검색어트렌드 (선택한 브랜드·제품의 최근 8주 한국 검색 관심도)
+ * NAVER Cloud Platform - NAVER API HUB 통합 프록시 (4종 API 연동)
+ * 1) mode=categories : 쇼핑인사이트 (화장품 스킨케어 / 색조메이크업 / 선케어 8주 추이)
+ * 2) mode=product    : 검색어트렌드 (선택한 브랜드·제품의 최근 8주 한국 검색 관심도)
+ * 3) mode=reviews    : NAVER 블로그 검색 (제품별 실제 한국 내돈내산·민감성·발색 후기)
+ * 4) mode=discover   : NAVER 이미지 검색 (한국 네이버 판매 인기 화장품 실시간 탐색)
  *
- * 보안 원칙: Client ID / Client Secret 은 서버 환경변수(NCP_API_KEY_ID, NCP_API_KEY)에서만 읽으며
- * 브라우저 번들이나 GitHub 저장소에 절대 노출하지 않습니다.
+ * 보안 원칙: Client ID / Client Secret 은 서버 환경변수(NCP_API_KEY_ID, NCP_API_KEY)에서만 읽습니다.
  */
 
 const SHOPPING_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/shopping/v1/categories';
 const SEARCH_TREND_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search';
+const BLOG_SEARCH_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/search/v1/blog';
+const IMAGE_SEARCH_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/search/v1/image';
 
 function formatDate(date) {
   const y = date.getFullYear();
@@ -31,7 +34,26 @@ function cleanKeyword(raw) {
     .replace(/[()[\]{}<>|/\\'"`~!?@#$%^&*+=_]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .slice(0, 40);
+    .slice(0, 48);
+}
+
+function stripHtml(raw) {
+  return String(raw || '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function formatNaverPostDate(raw) {
+  const s = String(raw || '');
+  if (s.length !== 8) return s;
+  return `${s.slice(0, 4)}.${s.slice(4, 6)}.${s.slice(6, 8)}`;
 }
 
 function buildProductKeywords(brand, name) {
@@ -48,7 +70,7 @@ function buildProductKeywords(brand, name) {
 
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=7200');
+  res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');
 
   if (req.method !== 'GET') {
     res.status(405).json({ ok: false, error: 'Method Not Allowed' });
@@ -66,17 +88,16 @@ export default async function handler(req, res) {
   const mode = String(req.query?.mode || 'categories');
   const { startDate, endDate } = getEightWeekRange();
 
-  const headers = {
+  const authHeaders = {
     'X-NCP-APIGW-API-KEY-ID': keyId,
     'X-NCP-APIGW-API-KEY': keySecret,
-    'Content-Type': 'application/json',
   };
 
   try {
     if (mode === 'categories') {
       const upstream = await fetch(SHOPPING_ENDPOINT, {
         method: 'POST',
-        headers,
+        headers: { ...authHeaders, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           startDate,
           endDate,
@@ -92,12 +113,7 @@ export default async function handler(req, res) {
       });
 
       if (!upstream.ok) {
-        res.status(200).json({
-          ok: false,
-          configured: true,
-          status: upstream.status,
-          source: 'fallback',
-        });
+        res.status(200).json({ ok: false, configured: true, status: upstream.status, source: 'fallback' });
         return;
       }
 
@@ -131,16 +147,13 @@ export default async function handler(req, res) {
 
       const upstream = await fetch(SEARCH_TREND_ENDPOINT, {
         method: 'POST',
-        headers,
+        headers: { ...authHeaders, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           startDate,
           endDate,
           timeUnit: 'week',
           keywordGroups: [
-            {
-              groupName: brand || name,
-              keywords: productKeywords,
-            },
+            { groupName: brand || name, keywords: productKeywords },
             categoryBaseline,
           ],
           gender: 'f',
@@ -149,12 +162,7 @@ export default async function handler(req, res) {
       });
 
       if (!upstream.ok) {
-        res.status(200).json({
-          ok: false,
-          configured: true,
-          status: upstream.status,
-          source: 'fallback',
-        });
+        res.status(200).json({ ok: false, configured: true, status: upstream.status, source: 'fallback' });
         return;
       }
 
@@ -170,8 +178,123 @@ export default async function handler(req, res) {
       return;
     }
 
+    if (mode === 'reviews') {
+      const brand = cleanKeyword(req.query?.brand);
+      const name = cleanKeyword(req.query?.name);
+      const topic = String(req.query?.topic || 'all');
+
+      const shortName = name.split(' ').slice(0, 3).join(' ');
+      const topicSuffix =
+        topic === 'real'
+          ? '내돈내산 솔직 후기'
+          : topic === 'sensitive'
+            ? '민감성 피부 트러블 후기'
+            : topic === 'wear'
+              ? '발색 지속력 후기'
+              : '후기 리뷰';
+
+      const query = `${brand} ${shortName} ${topicSuffix}`.trim();
+      const url = `${BLOG_SEARCH_ENDPOINT}?query=${encodeURIComponent(query)}&display=6&sort=sim`;
+      const upstream = await fetch(url, { headers: authHeaders });
+
+      if (!upstream.ok) {
+        res.status(200).json({ ok: false, configured: true, status: upstream.status, items: [] });
+        return;
+      }
+
+      const data = await upstream.json();
+      const rawItems = Array.isArray(data.items) ? data.items : [];
+      const items = rawItems
+        .map((item) => ({
+          title: stripHtml(item.title),
+          description: stripHtml(item.description),
+          link: String(item.link || ''),
+          bloggerName: stripHtml(item.bloggername || '네이버 블로거'),
+          postDate: formatNaverPostDate(item.postdate),
+        }))
+        .filter((item) => item.title && item.link.startsWith('http'))
+        .slice(0, 4);
+
+      res.status(200).json({
+        ok: true,
+        configured: true,
+        source: 'naver-blog-search',
+        query,
+        items,
+      });
+      return;
+    }
+
+    if (mode === 'discover') {
+      const rawQuery = cleanKeyword(req.query?.query);
+      if (!rawQuery) {
+        res.status(400).json({ ok: false, error: 'Missing query' });
+        return;
+      }
+
+      const searchQuery = /화장품|크림|세럼|토너|틴트|쿠션|블러셔|선크림|립|파운데이션|앰플|패드|로션/.test(
+        rawQuery,
+      )
+        ? rawQuery
+        : `${rawQuery} 화장품`;
+
+      const url = `${IMAGE_SEARCH_ENDPOINT}?query=${encodeURIComponent(searchQuery)}&display=20&sort=sim`;
+      const upstream = await fetch(url, { headers: authHeaders });
+
+      if (!upstream.ok) {
+        res.status(200).json({ ok: false, configured: true, status: upstream.status, items: [] });
+        return;
+      }
+
+      const data = await upstream.json();
+      const rawItems = Array.isArray(data.items) ? data.items : [];
+      const seen = new Set();
+      const items = [];
+
+      for (const item of rawItems) {
+        const title = stripHtml(item.title)
+          .replace(/\|.*$/, '')
+          .replace(/\[[^\]]*무료배송[^\]]*\]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const thumb = String(item.thumbnail || '');
+        const w = Number(item.sizewidth || 0);
+        const h = Number(item.sizeheight || 0);
+
+        if (!title || title.length < 4 || !thumb.startsWith('https://')) continue;
+        if (/#|더쿠|인스티즈|디시인사이드|네이트판|블로그|포스트/.test(title)) continue;
+        if (/theqoo|post-phinf|blogfiles/i.test(thumb)) continue;
+        if (w > 0 && h > 0 && (w < 180 || h < 180 || w / h > 2.0 || h / w > 2.0)) continue;
+
+        const key = title.toLowerCase().slice(0, 22);
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        const cleanQueryForMall = title.slice(0, 42);
+        items.push({
+          id: `naver-${items.length + 1}-${encodeURIComponent(key).slice(0, 16)}`,
+          title: title.slice(0, 68),
+          thumbnail: thumb,
+          naverShoppingUrl: `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(cleanQueryForMall)}`,
+          blogReviewUrl: `https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(`${cleanQueryForMall} 후기`)}`,
+          reviewQuery: cleanQueryForMall,
+        });
+
+        if (items.length >= 8) break;
+      }
+
+      res.status(200).json({
+        ok: true,
+        configured: true,
+        source: 'naver-image-discover',
+        query: rawQuery,
+        items,
+      });
+      return;
+    }
+
     res.status(400).json({ ok: false, error: 'Unsupported mode' });
   } catch {
-    res.status(200).json({ ok: false, configured: true, source: 'fallback' });
+    res.status(200).json({ ok: false, configured: true, source: 'fallback', items: [] });
   }
 }

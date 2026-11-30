@@ -29,6 +29,25 @@ export interface ProductTrendResponse {
   momentumLabel: string;
 }
 
+export type ReviewTopic = 'all' | 'real' | 'sensitive' | 'wear';
+
+export interface NaverBlogReview {
+  title: string;
+  description: string;
+  link: string;
+  bloggerName: string;
+  postDate: string;
+}
+
+export interface NaverDiscoverItem {
+  id: string;
+  title: string;
+  thumbnail: string;
+  naverShoppingUrl: string;
+  blogReviewUrl: string;
+  reviewQuery: string;
+}
+
 interface RawNaverResult {
   title: string;
   data: Array<{ period: string; ratio: number }>;
@@ -39,6 +58,7 @@ interface RawApiResponse {
   startDate?: string;
   endDate?: string;
   results?: RawNaverResult[];
+  items?: unknown[];
 }
 
 const FALLBACK_CATEGORY_TREND: CategoryTrendResponse = {
@@ -99,6 +119,8 @@ const FALLBACK_CATEGORY_TREND: CategoryTrendResponse = {
 
 let categoryCache: CategoryTrendResponse | null = null;
 const productCache = new Map<string, ProductTrendResponse>();
+const reviewsCache = new Map<string, NaverBlogReview[]>();
+const discoverCache = new Map<string, NaverDiscoverItem[]>();
 
 function computeWowPercent(points: TrendDataPoint[]): number {
   if (points.length < 2) return 0;
@@ -210,5 +232,63 @@ export async function fetchNaverProductTrend(
     return parsed;
   } catch {
     return null;
+  }
+}
+
+export async function fetchNaverBlogReviews(
+  brand: string,
+  name: string,
+  topic: ReviewTopic = 'all',
+): Promise<NaverBlogReview[]> {
+  const cacheKey = `${brand}::${name}::${topic}`;
+  const cached = reviewsCache.get(cacheKey);
+  if (cached) return cached;
+
+  try {
+    const params = new URLSearchParams({
+      mode: 'reviews',
+      brand,
+      name,
+      topic,
+    });
+    const res = await fetch(`/api/naver-insight?${params.toString()}`);
+    if (!res.ok) return [];
+
+    const json = (await res.json()) as RawApiResponse;
+    if (!json.ok || !Array.isArray(json.items)) return [];
+
+    const items = json.items as NaverBlogReview[];
+    reviewsCache.set(cacheKey, items);
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchNaverDiscoverProducts(
+  query: string,
+): Promise<NaverDiscoverItem[]> {
+  const normalized = query.trim();
+  if (!normalized) return [];
+
+  const cached = discoverCache.get(normalized.toLowerCase());
+  if (cached) return cached;
+
+  try {
+    const params = new URLSearchParams({
+      mode: 'discover',
+      query: normalized,
+    });
+    const res = await fetch(`/api/naver-insight?${params.toString()}`);
+    if (!res.ok) return [];
+
+    const json = (await res.json()) as RawApiResponse;
+    if (!json.ok || !Array.isArray(json.items)) return [];
+
+    const items = json.items as NaverDiscoverItem[];
+    discoverCache.set(normalized.toLowerCase(), items);
+    return items;
+  } catch {
+    return [];
   }
 }
