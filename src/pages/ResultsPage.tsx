@@ -123,20 +123,6 @@ export function ResultsPage({
     });
   };
 
-  const lineCounts = useMemo(() => {
-    const baseFilters: CatalogFilters = {
-      ...filters,
-      line: 'all',
-      category: 'all',
-    };
-    const allMatching = getCuratedProducts(BEAUTY_PRODUCTS, profile, baseFilters);
-    return {
-      all: allMatching.length,
-      skincare: allMatching.filter((p) => p.line === 'skincare').length,
-      makeup: allMatching.filter((p) => p.line === 'makeup').length,
-    };
-  }, [profile, filters]);
-
   const skinLabel =
     SKIN_TYPE_OPTIONS.find((opt) => opt.value === profile.skinType)?.label ??
     profile.skinType;
@@ -199,7 +185,7 @@ export function ResultsPage({
                 MY BEAUTY PROFILE
               </span>
               <span className="text-xs text-charcoal-muted">
-                총 {curatedProducts.length}개 맞춤 큐레이션
+                내 피부 · 퍼스널컬러 맞춤 큐레이션
               </span>
             </div>
             <h1 className="font-editorial text-2xl sm:text-[28px] font-semibold text-charcoal tracking-tight">
@@ -260,7 +246,7 @@ export function ResultsPage({
             type="text"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
-            placeholder={`총 ${BEAUTY_PRODUCTS.length}종 K-뷰티 · 국내 인기 브랜드 중 검색 (예: 에스트라, 아비브, 라네즈, 토리든, 디올, 나스, 세라마이드)`}
+            placeholder="브랜드 · 제품명 · 핵심 성분으로 검색 (예: 에스트라, 아비브, 라네즈, 디올, 세라마이드)"
             className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ivory border border-hairline text-xs sm:text-sm text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:border-rosegold"
           />
           {keyword && (
@@ -280,9 +266,9 @@ export function ResultsPage({
           <div className="inline-flex items-center gap-1 bg-sand/70 p-1 rounded-xl border border-hairline self-start">
             {(
               [
-                { id: 'all', label: `전체 (${lineCounts.all})` },
-                { id: 'skincare', label: `기초 루틴 (${lineCounts.skincare})` },
-                { id: 'makeup', label: `색조 메이크업 (${lineCounts.makeup})` },
+                { id: 'all', label: '전체' },
+                { id: 'skincare', label: '기초 루틴' },
+                { id: 'makeup', label: '색조 메이크업' },
               ] as const
             ).map((tab) => {
               const active = filters.line === tab.id;
@@ -592,23 +578,14 @@ export function ResultsPage({
 
       {/* Load More Pagination */}
       {curatedProducts.length > displayedProducts.length && (
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+        <div className="flex items-center justify-center pt-1">
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + 18)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-rosegold-soft border border-hairline hover:border-rosegold text-sm font-semibold text-charcoal shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-white hover:bg-rosegold-soft border border-hairline hover:border-rosegold text-sm font-semibold text-charcoal shadow-sm transition-colors"
           >
             <ChevronDown className="w-4 h-4 text-rosegold" />
-            <span>
-              더 보기 (+18개 · 현재 {displayedProducts.length} / {curatedProducts.length}종)
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setVisibleCount(curatedProducts.length)}
-            className="px-4 py-3 rounded-xl text-xs font-semibold text-charcoal-secondary hover:text-charcoal underline underline-offset-4"
-          >
-            전체 {curatedProducts.length}종 한 번에 보기
+            <span>추천 제품 더 보기</span>
           </button>
         </div>
       )}
