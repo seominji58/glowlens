@@ -266,7 +266,7 @@ export function ResultsPage({
             type="text"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
-            placeholder={`총 ${BEAUTY_PRODUCTS.length}종 실제 화장품 중 브랜드·제품명·성분 검색 (예: 토리든, COSRX, CeraVe, MAC, 히알루론산)`}
+            placeholder={`총 ${BEAUTY_PRODUCTS.length}종 공식 스튜디오 제품 중 브랜드·제품명·성분 검색 (예: AESTURA, Abib, CLINIQUE, Charlotte Tilbury, 세라마이드)`}
             className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ivory border border-hairline text-xs sm:text-sm text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:border-rosegold"
           />
           {keyword && (

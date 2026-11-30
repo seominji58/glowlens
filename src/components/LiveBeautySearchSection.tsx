@@ -33,7 +33,7 @@ export function LiveBeautySearchSection({
   const runSearch = async (term: string) => {
     const cleaned = term.trim();
     if (!cleaned) {
-      setError('검색할 브랜드명이나 제품명을 입력해 주세요. (예: Laneige, COSRX, Bioderma)');
+      setError('검색할 브랜드명이나 색조 카테고리를 입력해 주세요. (예: maybelline, clinique, lipstick)');
       return;
     }
 
@@ -66,22 +66,20 @@ export function LiveBeautySearchSection({
 
   return (
     <section
-      aria-label="실시간 글로벌 화장품 DB 검색"
+      aria-label="실시간 공식 색조 API 검색"
       className="rounded-2xl bg-white border border-hairline shadow-editorial p-5 sm:p-7 space-y-5"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage-soft text-sage-deep text-[11px] font-semibold">
-            <Database className="w-3.5 h-3.5 text-sage" />
-            <span>OPEN BEAUTY FACTS 실시간 글로벌 화장품 DB 연동</span>
-          </div>
-          <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-charcoal">
-            원하는 실제 화장품 · 전성분 바로 검색하기
-          </h2>
-          <p className="text-xs sm:text-sm text-charcoal-secondary break-keep">
-            큐레이션 152종 외에도 전 세계 실제 화장품 DB에서 브랜드·제품을 실시간으로 검색해 패키지 사진과 전성분(INCI)을 확인하고 마이 파우치에 저장할 수 있어요.
-          </p>
+      <div className="space-y-1">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage-soft text-sage-deep text-[11px] font-semibold">
+          <Database className="w-3.5 h-3.5 text-sage" />
+          <span>MAKEUP API 실시간 공식 스튜디오 색조 DB 연동</span>
         </div>
+        <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-charcoal">
+          실시간 글로벌 색조 브랜드 · 실제 컬러 스워치 검색
+        </h2>
+        <p className="text-xs sm:text-sm text-charcoal-secondary break-keep">
+          Sephora 공식 카탈로그 299종 외에도 Makeup API에서 실시간으로 브랜드·립·블러셔·파운데이션의 공식 누끼 사진과 실제 컬러 HEX 스워치를 조회해 마이 파우치에 저장할 수 있어요.
+        </p>
       </div>
 
       {/* Search Form */}
@@ -92,7 +90,7 @@ export function LiveBeautySearchSection({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="브랜드 또는 제품명 검색 (예: Laneige, COSRX, Innisfree, Bioderma, MAC)"
+            placeholder="브랜드 또는 카테고리 입력 (예: maybelline, clinique, nyx, lipstick, blush, foundation)"
             className="w-full pl-10 pr-4 py-3 rounded-xl bg-ivory border border-hairline text-sm text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:border-rosegold"
           />
         </div>
@@ -104,20 +102,20 @@ export function LiveBeautySearchSection({
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>실시간 조회 중...</span>
+              <span>실시간 API 조회 중...</span>
             </>
           ) : (
             <>
               <Sparkles className="w-4 h-4" />
-              <span>실제 DB 검색</span>
+              <span>공식 API 검색</span>
             </>
           )}
         </button>
       </form>
 
-      {/* Quick Brand Chips */}
+      {/* Quick Brand & Type Chips */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-semibold text-charcoal-muted mr-1">인기 검색:</span>
+        <span className="text-[11px] font-semibold text-charcoal-muted mr-1">빠른 조회:</span>
         {QUICK_LIVE_BRANDS.map((b) => (
           <button
             key={b.query}
@@ -141,19 +139,19 @@ export function LiveBeautySearchSection({
       {!loading && totalFound !== null && !error && (
         <div className="flex items-center justify-between text-xs text-charcoal-secondary pt-1 border-t border-hairline/70">
           <span>
-            <strong className="text-charcoal">&ldquo;{lastQuery}&rdquo;</strong> 검색 결과 · 전체 DB{' '}
-            <strong className="text-sage-deep">{totalFound.toLocaleString('ko-KR')}건</strong> 중 이미지 확인된{' '}
+            <strong className="text-charcoal">&ldquo;{lastQuery}&rdquo;</strong> 실시간 API 응답 · 총{' '}
+            <strong className="text-sage-deep">{totalFound.toLocaleString('ko-KR')}건</strong> 중 공식 스튜디오 이미지 확인된{' '}
             {items.length}개 표시
           </span>
-          <span className="text-[11px] text-charcoal-muted">출처: Open Beauty Facts</span>
+          <span className="text-[11px] text-charcoal-muted">출처: Makeup API · CloudFront CDN</span>
         </div>
       )}
 
       {/* Empty Search Result */}
       {!loading && totalFound !== null && items.length === 0 && !error && (
         <div className="py-8 text-center text-sm text-charcoal-secondary bg-ivory/60 rounded-xl border border-hairline">
-          해당 키워드로 이미지가 등록된 화장품을 찾지 못했습니다. 영문 브랜드명(예: <strong>Laneige</strong>,{' '}
-          <strong>COSRX</strong>, <strong>CeraVe</strong>)으로 검색해 보세요!
+          해당 키워드로 공식 스튜디오 이미지가 확인된 제품이 없습니다. 위의 빠른 조회 버튼(<strong>maybelline</strong>,{' '}
+          <strong>clinique</strong>, <strong>lipstick</strong>, <strong>blush</strong> 등)을 눌러보세요!
         </div>
       )}
 
@@ -167,7 +165,7 @@ export function LiveBeautySearchSection({
                 key={item.code}
                 className="rounded-xl bg-ivory/60 border border-hairline overflow-hidden flex flex-col hover:border-rosegold/50 transition-colors"
               >
-                <div className="h-44 bg-white flex items-center justify-center p-3 border-b border-hairline/60 relative">
+                <div className="h-44 bg-white flex items-center justify-center p-4 border-b border-hairline/60 relative">
                   <img
                     src={item.imageUrl}
                     alt={`${item.brand} ${item.name}`}
@@ -175,35 +173,45 @@ export function LiveBeautySearchSection({
                     className="max-h-full max-w-full object-contain"
                   />
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-sage-soft text-sage-deep text-[10px] font-semibold">
-                    LIVE DB
+                    OFFICIAL API
                   </span>
                 </div>
 
                 <div className="p-4 flex-1 flex flex-col gap-2.5">
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-charcoal-muted truncate">
-                      {item.brand}
+                      {item.brand} · {item.quantity}
                     </p>
                     <h3 className="text-sm font-semibold text-charcoal leading-snug line-clamp-2 mt-0.5">
                       {item.name}
                     </h3>
-                    {item.quantity && (
-                      <p className="text-[11px] text-charcoal-muted mt-0.5">{item.quantity}</p>
+                    {item.priceLabel && (
+                      <p className="text-xs font-bold text-charcoal mt-1">{item.priceLabel}</p>
                     )}
                   </div>
 
-                  {item.ingredientsText ? (
-                    <div className="p-2.5 rounded-lg bg-white border border-hairline/70">
-                      <p className="text-[10px] font-semibold text-sage-deep mb-1">
-                        실제 전성분 (INCI)
+                  {/* Real Makeup API Shade Swatches */}
+                  {item.colors && item.colors.length > 0 && (
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-semibold text-charcoal-muted">
+                        실제 컬러 스워치 ({item.colors.length}색상)
                       </p>
-                      <p className="text-[11px] text-charcoal-secondary leading-relaxed line-clamp-3">
-                        {item.ingredientsText}
-                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.colors.map((c) => (
+                          <span
+                            key={`${item.code}-${c.hex}-${c.name}`}
+                            title={c.name}
+                            className="w-5 h-5 rounded-full border border-hairline shadow-inner"
+                            style={{ backgroundColor: c.hex }}
+                          />
+                        ))}
+                      </div>
                     </div>
-                  ) : (
-                    <p className="text-[11px] text-charcoal-muted italic">
-                      전성분 상세는 원문 링크에서 확인할 수 있습니다.
+                  )}
+
+                  {item.ingredientsText && (
+                    <p className="text-[11px] text-charcoal-secondary leading-relaxed line-clamp-2">
+                      {item.ingredientsText}
                     </p>
                   )}
 
@@ -224,7 +232,7 @@ export function LiveBeautySearchSection({
                       href={item.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title="Open Beauty Facts 원문 보기"
+                      title="공식 제품 페이지 보기"
                       className="p-2 rounded-lg bg-white border border-hairline text-charcoal-secondary hover:text-charcoal hover:border-rosegold transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />

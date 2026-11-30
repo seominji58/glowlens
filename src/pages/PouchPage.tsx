@@ -428,7 +428,7 @@ export function PouchPage({
               <div className="pt-4 border-t border-hairline space-y-3">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-sage-deep">
                   <Database className="w-3.5 h-3.5 text-sage" />
-                  <span>실시간 글로벌 DB에서 담은 화장품 ({externalPouchItems.length})</span>
+                  <span>실시간 색조 API에서 담은 화장품 ({externalPouchItems.length})</span>
                 </div>
                 <ul className="space-y-2.5">
                   {externalPouchItems.map((ext) => (
@@ -457,7 +457,7 @@ export function PouchPage({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-1.5 rounded-lg text-charcoal-secondary hover:text-charcoal hover:bg-white transition-colors"
-                        title="Open Beauty Facts 보기"
+                        title="공식 제품 페이지 보기"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>

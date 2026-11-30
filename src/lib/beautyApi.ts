@@ -1,11 +1,18 @@
+export interface LiveShadeColor {
+  hex: string;
+  name: string;
+}
+
 export interface LiveBeautyItem {
   code: string;
   name: string;
   brand: string;
   imageUrl: string;
   quantity: string;
+  priceLabel?: string;
   ingredientsText: string;
   categories: string;
+  colors?: LiveShadeColor[];
   sourceUrl: string;
   storeSearchUrl: string;
 }
@@ -19,14 +26,15 @@ export interface LiveBeautySearchResponse {
 }
 
 export const QUICK_LIVE_BRANDS = [
-  { label: 'Laneige 라네즈', query: 'Laneige' },
-  { label: 'COSRX 코스알엑스', query: 'COSRX' },
-  { label: 'Innisfree 이니스프리', query: 'Innisfree' },
-  { label: 'Bioderma 바이오더마', query: 'Bioderma' },
-  { label: 'La Roche-Posay', query: 'La Roche-Posay' },
-  { label: 'CeraVe 세라비', query: 'CeraVe' },
-  { label: 'Clinique 클리니크', query: 'Clinique' },
-  { label: 'MAC 맥', query: 'MAC lipstick' },
+  { label: 'Maybelline 메이블린', query: 'maybelline' },
+  { label: 'Clinique 크리니크', query: 'clinique' },
+  { label: 'NYX 닉스', query: 'nyx' },
+  { label: "L'Oreal 로레알", query: "l'oreal" },
+  { label: 'Revlon 레브론', query: 'revlon' },
+  { label: 'Anna Sui 안나수이', query: 'anna sui' },
+  { label: '립스틱 전체', query: 'lipstick' },
+  { label: '블러셔 전체', query: 'blush' },
+  { label: '파운데이션 전체', query: 'foundation' },
 ];
 
 export async function searchLiveBeautyProducts(
@@ -38,9 +46,9 @@ export async function searchLiveBeautyProducts(
     return {
       query: '',
       total: 0,
-      source: 'Open Beauty Facts',
+      source: 'Makeup API',
       items: [],
-      error: '검색할 브랜드명이나 제품명을 입력해 주세요.',
+      error: '검색할 브랜드명이나 카테고리(예: maybelline, clinique, lipstick)를 입력해 주세요.',
     };
   }
 
@@ -53,9 +61,9 @@ export async function searchLiveBeautyProducts(
       return {
         query: trimmed,
         total: 0,
-        source: 'Open Beauty Facts',
+        source: 'Makeup API',
         items: [],
-        error: data.error ?? '실시간 DB 조회 중 오류가 발생했습니다.',
+        error: data.error ?? '실시간 API 조회 중 오류가 발생했습니다.',
       };
     }
     return data;
@@ -66,7 +74,7 @@ export async function searchLiveBeautyProducts(
     return {
       query: trimmed,
       total: 0,
-      source: 'Open Beauty Facts',
+      source: 'Makeup API',
       items: [],
       error: '네트워크 연결을 확인한 뒤 다시 검색해 주세요.',
     };

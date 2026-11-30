@@ -182,7 +182,7 @@ export function CompareModal({
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1 text-[11px] font-medium text-charcoal-secondary hover:text-rosegold transition-colors py-1"
                     >
-                      <span>올리브영 실구매가 확인</span>
+                      <span>공식 판매 페이지 보기</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>

@@ -2,80 +2,89 @@ export default async function handler(req, res) {
   const rawQuery = typeof req.query?.q === 'string' ? req.query.q.trim() : '';
 
   if (!rawQuery) {
-    res.status(400).json({ error: '검색어를 입력해 주세요.', items: [] });
+    res.status(400).json({ error: '검색할 브랜드명이나 카테고리를 입력해 주세요.', items: [] });
     return;
   }
 
-  const sanitizedQuery = rawQuery.slice(0, 80);
-  const endpoint =
-    `https://world.openbeautyfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(sanitizedQuery)}` +
-    `&search_simple=1&action=process&json=1&page_size=24` +
-    `&fields=code,product_name,brands,image_front_url,image_front_small_url,ingredients_text,quantity,categories`;
+  const q = rawQuery.toLowerCase().slice(0, 60);
+  const PRODUCT_TYPES = new Set(['lipstick', 'lip_liner', 'foundation', 'blush', 'bronzer']);
+
+  const endpoint = PRODUCT_TYPES.has(q)
+    ? `https://makeup-api.herokuapp.com/api/v1/products.json?product_type=${encodeURIComponent(q)}`
+    : `https://makeup-api.herokuapp.com/api/v1/products.json?brand=${encodeURIComponent(q)}`;
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
+    const timer = setTimeout(() => controller.abort(), 11000);
 
     const upstream = await fetch(endpoint, {
       signal: controller.signal,
-      headers: {
-        'User-Agent': 'GlowLens/1.0 (https://glowlens-phi.vercel.app)',
-        Accept: 'application/json',
-      },
+      headers: { Accept: 'application/json' },
     });
     clearTimeout(timer);
 
     if (!upstream.ok) {
       res.status(502).json({
-        error: 'Open Beauty Facts 서버 응답이 지연되고 있습니다.',
+        error: 'Makeup API 서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.',
         items: [],
       });
       return;
     }
 
-    const data = await upstream.json();
-    const rawProducts = Array.isArray(data?.products) ? data.products : [];
+    const rawList = await upstream.json();
+    const arr = Array.isArray(rawList) ? rawList : [];
 
-    const items = rawProducts
+    // Keep ONLY verified clean studio packshots from CloudFront CDN (no broken/random links)
+    const items = arr
       .filter((p) => {
-        const hasName = typeof p?.product_name === 'string' && p.product_name.trim().length > 1;
-        const hasImage =
-          (typeof p?.image_front_url === 'string' && p.image_front_url.startsWith('http')) ||
-          (typeof p?.image_front_small_url === 'string' && p.image_front_small_url.startsWith('http'));
-        return hasName && hasImage;
+        const img = typeof p?.image_link === 'string' ? p.image_link.trim() : '';
+        const name = typeof p?.name === 'string' ? p.name.trim() : '';
+        return name.length > 2 && img.startsWith('https://d3t32hsnjxo7q6.cloudfront.net/');
       })
       .slice(0, 12)
       .map((p) => {
-        const name = p.product_name.trim();
-        const brand =
-          typeof p.brands === 'string' && p.brands.trim().length > 0
-            ? p.brands.split(',')[0].trim()
-            : 'Global Beauty';
-        const code = String(p.code ?? '');
+        const usd = Number(p.price) || 0;
+        const krw = usd > 0 ? Math.round((usd * 1350) / 1000) * 1000 : 0;
+        const colors = Array.isArray(p.product_colors)
+          ? p.product_colors
+              .filter((c) => typeof c?.hex_value === 'string' && /^#[0-9a-f]{3,6}$/i.test(c.hex_value))
+              .slice(0, 8)
+              .map((c) => ({
+                hex: c.hex_value,
+                name: typeof c.colour_name === 'string' ? c.colour_name.trim() : c.hex_value,
+              }))
+          : [];
+        const brand = typeof p.brand === 'string' && p.brand.trim() ? p.brand.trim().toUpperCase() : 'MAKEUP';
+        const name = p.name.trim();
         return {
-          code,
+          code: `makeup-${p.id}`,
           name,
           brand,
-          imageUrl: p.image_front_url || p.image_front_small_url,
-          quantity: typeof p.quantity === 'string' ? p.quantity.trim() : '',
+          imageUrl: p.image_link,
+          quantity: p.product_type ? String(p.product_type).toUpperCase() : 'MAKEUP',
+          priceLabel: krw > 0 ? `약 ${krw.toLocaleString('ko-KR')}원 ($${usd.toFixed(2)})` : '',
           ingredientsText:
-            typeof p.ingredients_text === 'string' ? p.ingredients_text.trim().slice(0, 420) : '',
-          categories: typeof p.categories === 'string' ? p.categories.split(',').slice(0, 2).join(', ') : '',
-          sourceUrl: `https://world.openbeautyfacts.org/product/${encodeURIComponent(code)}`,
+            typeof p.description === 'string' ? p.description.replace(/\s+/g, ' ').trim().slice(0, 220) : '',
+          categories: Array.isArray(p.tag_list) ? p.tag_list.slice(0, 3).join(', ') : '',
+          colors,
+          sourceUrl:
+            typeof p.product_link === 'string' && p.product_link.startsWith('http')
+              ? p.product_link
+              : `https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=${encodeURIComponent(`${brand} ${name}`)}`,
           storeSearchUrl: `https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=${encodeURIComponent(`${brand} ${name}`)}`,
         };
       });
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
     res.status(200).json({
-      query: sanitizedQuery,
-      total: Number(data?.count ?? items.length),
-      source: 'Open Beauty Facts',
+      query: rawQuery,
+      total: arr.length,
+      source: 'Makeup API (Official Studio CDN)',
       items,
     });
   } catch {
     res.status(504).json({
-      error: '실시간 화장품 DB 조회 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요.',
+      error: '실시간 Makeup API 조회 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요.',
       items: [],
     });
   }

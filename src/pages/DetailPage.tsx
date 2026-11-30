@@ -329,7 +329,7 @@ export function DetailPage({
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ivory hover:bg-sand border border-hairline text-charcoal text-xs sm:text-sm font-semibold transition-colors"
               >
-                <span>올리브영에서 실구매가 · 리뷰 확인하기</span>
+                <span>공식 판매 페이지에서 상세 · 실구매가 보기</span>
                 <ExternalLink className="w-3.5 h-3.5 text-charcoal-secondary" />
               </a>
             </div>
