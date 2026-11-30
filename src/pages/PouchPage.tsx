@@ -4,7 +4,9 @@ import {
   Calendar,
   Check,
   ChevronRight,
+  Database,
   Droplets,
+  ExternalLink,
   Flame,
   Heart,
   Moon,
@@ -18,6 +20,7 @@ import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
 import { BEAUTY_PRODUCTS, CATEGORY_LABELS } from '../data/products';
 import type { NewSkinLogInput } from '../hooks/useGlowLensStore';
+import type { LiveBeautyItem } from '../lib/beautyApi';
 import { calculatePaoStatus, formatPrice } from '../lib/curation';
 import { MAX_MEMO_LENGTH, validateMemo } from '../lib/sanitize';
 import type {
@@ -29,10 +32,12 @@ import type {
 
 interface PouchPageProps {
   pouchItems: PouchItem[];
+  externalPouchItems: LiveBeautyItem[];
   routineSteps: RoutineStep[];
   skinLogs: DailySkinLog[];
   streakDays: number;
   onRemovePouchItem: (productId: string) => void;
+  onRemoveExternalPouchItem: (code: string) => void;
   onUpdateOpenedDate: (productId: string, openedAt: string) => void;
   onToggleRoutineStep: (stepId: string) => void;
   onAddSkinLog: (input: NewSkinLogInput) => void;
@@ -62,10 +67,12 @@ function formatCompletedTime(iso?: string): string | null {
 
 export function PouchPage({
   pouchItems,
+  externalPouchItems,
   routineSteps,
   skinLogs,
   streakDays,
   onRemovePouchItem,
+  onRemoveExternalPouchItem,
   onUpdateOpenedDate,
   onToggleRoutineStep,
   onAddSkinLog,
@@ -415,6 +422,57 @@ export function PouchPage({
                   );
                 })}
               </ul>
+            )}
+
+            {externalPouchItems.length > 0 && (
+              <div className="pt-4 border-t border-hairline space-y-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-sage-deep">
+                  <Database className="w-3.5 h-3.5 text-sage" />
+                  <span>실시간 글로벌 DB에서 담은 화장품 ({externalPouchItems.length})</span>
+                </div>
+                <ul className="space-y-2.5">
+                  {externalPouchItems.map((ext) => (
+                    <li
+                      key={ext.code}
+                      className="p-3 rounded-xl bg-ivory/70 border border-hairline flex items-center gap-3"
+                    >
+                      <img
+                        src={ext.imageUrl}
+                        alt={ext.name}
+                        className="w-14 h-14 rounded-lg object-contain bg-white border border-hairline/70 p-1 shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-semibold text-charcoal-muted truncate">
+                          {ext.brand}
+                        </p>
+                        <p className="text-sm font-semibold text-charcoal truncate">{ext.name}</p>
+                        {ext.ingredientsText && (
+                          <p className="text-[11px] text-charcoal-secondary truncate mt-0.5">
+                            INCI: {ext.ingredientsText}
+                          </p>
+                        )}
+                      </div>
+                      <a
+                        href={ext.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 rounded-lg text-charcoal-secondary hover:text-charcoal hover:bg-white transition-colors"
+                        title="Open Beauty Facts 보기"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => onRemoveExternalPouchItem(ext.code)}
+                        aria-label={`${ext.name} 삭제`}
+                        className="p-1.5 rounded-lg text-charcoal-muted hover:text-terracotta hover:bg-terracotta/10 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </section>
 

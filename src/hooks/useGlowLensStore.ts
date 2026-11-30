@@ -6,6 +6,7 @@ import {
   INITIAL_ROUTINE_STEPS,
   INITIAL_SKIN_LOGS,
 } from '../data/products';
+import type { LiveBeautyItem } from '../lib/beautyApi';
 import { sanitizeText } from '../lib/sanitize';
 import type {
   BeautyProduct,
@@ -18,6 +19,7 @@ import type {
 const STORAGE_KEYS = {
   profile: 'glowlens_v2_profile',
   pouch: 'glowlens_v2_pouch',
+  externalPouch: 'glowlens_v2_external_pouch',
   routine: 'glowlens_v2_routine',
   logs: 'glowlens_v2_logs',
 } as const;
@@ -298,6 +300,36 @@ export function useGlowLensStore() {
     setSkinLogs((prev) => prev.filter((log) => log.id !== logId));
   }, []);
 
+  const [externalPouchItems, setExternalPouchItems] = useState<LiveBeautyItem[]>(() => {
+    try {
+      if (typeof window === 'undefined') return [];
+      const raw = window.localStorage.getItem(STORAGE_KEYS.externalPouch);
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? (parsed as LiveBeautyItem[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.externalPouch, externalPouchItems);
+  }, [externalPouchItems]);
+
+  const toggleExternalPouchItem = useCallback((item: LiveBeautyItem) => {
+    setExternalPouchItems((prev) => {
+      const exists = prev.some((entry) => entry.code === item.code);
+      if (exists) {
+        return prev.filter((entry) => entry.code !== item.code);
+      }
+      return [item, ...prev];
+    });
+  }, []);
+
+  const removeExternalPouchItem = useCallback((code: string) => {
+    setExternalPouchItems((prev) => prev.filter((entry) => entry.code !== code));
+  }, []);
+
   const streakDays = useMemo(
     () => calculateStreakDays(skinLogs, routineSteps),
     [skinLogs, routineSteps],
@@ -312,6 +344,9 @@ export function useGlowLensStore() {
     removePouchItem,
     updatePouchOpenedDate,
     isInPouch,
+    externalPouchItems,
+    toggleExternalPouchItem,
+    removeExternalPouchItem,
     routineSteps,
     toggleRoutineStep,
     addProductToRoutine,

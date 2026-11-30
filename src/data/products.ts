@@ -274,7 +274,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
       layeringNote: '닥터지 수딩 크림과 함께 사용하면 오후 번들거림을 줄인 깔끔한 수분 진정 루틴이 완성됩니다.',
       pairWithIds: ['cream-drg-soothing', 'serum-torriden-divein', 'base-jsm-nuder'],
     },
-    imageUrl: '/images/toner.jpg',
+    imageUrl: '/images/toner-heartleaf.jpg',
     storeSearchUrl: oySearch('아누아 어성초 77 수딩 토너'),
     visualPalette: {
       bg: '#EDF3EE',
@@ -328,7 +328,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
       layeringNote: '같은 라인의 토리든 다이브인 세럼과 함께 쓰면 수분 레이어링 시너지가 뛰어납니다.',
       pairWithIds: ['serum-torriden-divein', 'cream-aestura-365', 'sun-roundlab-birch'],
     },
-    imageUrl: '/images/toner.jpg',
+    imageUrl: '/images/toner-blue.jpg',
     storeSearchUrl: oySearch('토리든 다이브인 저분자 히알루론산 토너'),
     visualPalette: {
       bg: '#EEF4F6',
@@ -438,7 +438,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
       layeringNote: '아침 사용 시 자외선 차단제(라운드랩 자작나무 선크림 등)와 함께 사용하면 맑은 톤 유지에 더욱 좋습니다.',
       pairWithIds: ['sun-roundlab-birch', 'toner-dokdo', 'lip-romand-pomelo'],
     },
-    imageUrl: '/images/serum.jpg',
+    imageUrl: '/images/serum-vitac.jpg',
     storeSearchUrl: oySearch('구달 청귤 비타C 잡티 케어 세럼'),
     visualPalette: {
       bg: '#FAF3E4',
@@ -492,7 +492,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
       layeringNote: '리치 크림(에스트라 아토베리어365)과 함께 쓰면 건조한 겨울철에도 탄탄한 보습 루틴이 됩니다.',
       pairWithIds: ['cream-aestura-365', 'base-clio-mesh', 'toner-torriden-divein'],
     },
-    imageUrl: '/images/serum.jpg',
+    imageUrl: '/images/serum-ampoule.jpg',
     storeSearchUrl: oySearch('웰라쥬 리얼 히알루로닉 블루 100 앰플'),
     visualPalette: {
       bg: '#EEF3F7',
@@ -600,7 +600,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
       layeringNote: '토리든 다이브인 세럼으로 속수분을 먼저 채운 뒤 에스트라 크림으로 잠그면 건성 피부의 완벽한 보습 루틴이 됩니다.',
       pairWithIds: ['serum-torriden-divein', 'serum-wellage-blue', 'base-clio-mesh'],
     },
-    imageUrl: '/images/cream.jpg',
+    imageUrl: '/images/cream-barrier.jpg',
     storeSearchUrl: oySearch('에스트라 아토베리어365 크림'),
     visualPalette: {
       bg: '#F4EFE8',
@@ -708,7 +708,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
       layeringNote: '여름 쿨톤·봄 웜톤의 립 틴트(롬앤·페리페라)와 매치하면 얼굴이 한층 맑아 보입니다.',
       pairWithIds: ['lip-peripera-rose', 'lip-romand-pomelo', 'cheek-clinique-pansy'],
     },
-    imageUrl: '/images/suncare.jpg',
+    imageUrl: '/images/suncare-toneup.jpg',
     storeSearchUrl: oySearch('달바 워터풀 톤업 선크림'),
     visualPalette: {
       bg: '#F8ECE9',
