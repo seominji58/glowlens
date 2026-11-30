@@ -3,10 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #faf7f2;
     color: #2c2623;
+    overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 }
 

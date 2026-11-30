@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 
 const SHOPPING_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/shopping/v1/categories';
 const SEARCH_TREND_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search';
+const BLOG_SEARCH_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/search/v1/blog';
+const IMAGE_SEARCH_ENDPOINT = 'https://naverapihub.apigw.ntruss.com/search/v1/image';
 
 function formatDate(date: Date): string {
   const y = date.getFullYear();
@@ -24,7 +26,26 @@ function cleanKeyword(raw: string | null): string {
     .replace(/[()[\]{}<>|/\\'"`~!?@#$%^&*+=_]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .slice(0, 40);
+    .slice(0, 48);
+}
+
+function stripHtml(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function formatNaverPostDate(raw: unknown): string {
+  const s = String(raw ?? '');
+  if (s.length !== 8) return s;
+  return `${s.slice(0, 4)}.${s.slice(4, 6)}.${s.slice(6, 8)}`;
 }
 
 function buildProductKeywords(brand: string, name: string): string[] {
@@ -57,17 +78,16 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
         const mode = url.searchParams.get('mode') ?? 'categories';
         const { startDate, endDate } = getEightWeekRange();
 
-        const headers = {
+        const authHeaders = {
           'X-NCP-APIGW-API-KEY-ID': keyId,
           'X-NCP-APIGW-API-KEY': keySecret,
-          'Content-Type': 'application/json',
         };
 
         try {
           if (mode === 'categories') {
             const upstream = await fetch(SHOPPING_ENDPOINT, {
               method: 'POST',
-              headers,
+              headers: { ...authHeaders, 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 startDate,
                 endDate,
@@ -84,14 +104,7 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
 
             if (!upstream.ok) {
               res.statusCode = 200;
-              res.end(
-                JSON.stringify({
-                  ok: false,
-                  configured: true,
-                  status: upstream.status,
-                  source: 'fallback',
-                }),
-              );
+              res.end(JSON.stringify({ ok: false, configured: true, status: upstream.status, source: 'fallback' }));
               return;
             }
 
@@ -133,16 +146,13 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
 
             const upstream = await fetch(SEARCH_TREND_ENDPOINT, {
               method: 'POST',
-              headers,
+              headers: { ...authHeaders, 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 startDate,
                 endDate,
                 timeUnit: 'week',
                 keywordGroups: [
-                  {
-                    groupName: brand || name,
-                    keywords: productKeywords,
-                  },
+                  { groupName: brand || name, keywords: productKeywords },
                   categoryBaseline,
                 ],
                 gender: 'f',
@@ -152,14 +162,7 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
 
             if (!upstream.ok) {
               res.statusCode = 200;
-              res.end(
-                JSON.stringify({
-                  ok: false,
-                  configured: true,
-                  status: upstream.status,
-                  source: 'fallback',
-                }),
-              );
+              res.end(JSON.stringify({ ok: false, configured: true, status: upstream.status, source: 'fallback' }));
               return;
             }
 
@@ -182,11 +185,158 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
             return;
           }
 
+          if (mode === 'reviews') {
+            const brand = cleanKeyword(url.searchParams.get('brand'));
+            const name = cleanKeyword(url.searchParams.get('name'));
+            const topic = url.searchParams.get('topic') ?? 'all';
+            const shortName = name.split(' ').slice(0, 3).join(' ');
+            const topicSuffix =
+              topic === 'real'
+                ? '내돈내산 솔직 후기'
+                : topic === 'sensitive'
+                  ? '민감성 피부 트러블 후기'
+                  : topic === 'wear'
+                    ? '발색 지속력 후기'
+                    : '후기 리뷰';
+
+            const query = `${brand} ${shortName} ${topicSuffix}`.trim();
+            const upstream = await fetch(
+              `${BLOG_SEARCH_ENDPOINT}?query=${encodeURIComponent(query)}&display=6&sort=sim`,
+              { headers: authHeaders },
+            );
+
+            if (!upstream.ok) {
+              res.statusCode = 200;
+              res.end(JSON.stringify({ ok: false, configured: true, status: upstream.status, items: [] }));
+              return;
+            }
+
+            const data = (await upstream.json()) as {
+              items?: Array<{
+                title?: string;
+                description?: string;
+                link?: string;
+                bloggername?: string;
+                postdate?: string;
+              }>;
+            };
+            const items = (data.items ?? [])
+              .map((item) => ({
+                title: stripHtml(item.title),
+                description: stripHtml(item.description),
+                link: String(item.link ?? ''),
+                bloggerName: stripHtml(item.bloggername ?? '네이버 블로거'),
+                postDate: formatNaverPostDate(item.postdate),
+              }))
+              .filter((item) => item.title && item.link.startsWith('http'))
+              .slice(0, 4);
+
+            res.statusCode = 200;
+            res.end(
+              JSON.stringify({
+                ok: true,
+                configured: true,
+                source: 'naver-blog-search',
+                query,
+                items,
+              }),
+            );
+            return;
+          }
+
+          if (mode === 'discover') {
+            const rawQuery = cleanKeyword(url.searchParams.get('query'));
+            if (!rawQuery) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, error: 'Missing query' }));
+              return;
+            }
+
+            const searchQuery = /화장품|크림|세럼|토너|틴트|쿠션|블러셔|선크림|립|파운데이션|앰플|패드|로션/.test(
+              rawQuery,
+            )
+              ? rawQuery
+              : `${rawQuery} 화장품`;
+
+            const upstream = await fetch(
+              `${IMAGE_SEARCH_ENDPOINT}?query=${encodeURIComponent(searchQuery)}&display=20&sort=sim`,
+              { headers: authHeaders },
+            );
+
+            if (!upstream.ok) {
+              res.statusCode = 200;
+              res.end(JSON.stringify({ ok: false, configured: true, status: upstream.status, items: [] }));
+              return;
+            }
+
+            const data = (await upstream.json()) as {
+              items?: Array<{
+                title?: string;
+                thumbnail?: string;
+                sizewidth?: string;
+                sizeheight?: string;
+              }>;
+            };
+            const seen = new Set<string>();
+            const items: Array<{
+              id: string;
+              title: string;
+              thumbnail: string;
+              naverShoppingUrl: string;
+              blogReviewUrl: string;
+              reviewQuery: string;
+            }> = [];
+
+            for (const item of data.items ?? []) {
+              const title = stripHtml(item.title)
+                .replace(/\|.*$/, '')
+                .replace(/\[[^\]]*무료배송[^\]]*\]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+              const thumb = String(item.thumbnail ?? '');
+              const w = Number(item.sizewidth ?? 0);
+              const h = Number(item.sizeheight ?? 0);
+
+              if (!title || title.length < 4 || !thumb.startsWith('https://')) continue;
+              if (/#|더쿠|인스티즈|디시인사이드|네이트판|블로그|포스트/.test(title)) continue;
+              if (/theqoo|post-phinf|blogfiles/i.test(thumb)) continue;
+              if (w > 0 && h > 0 && (w < 180 || h < 180 || w / h > 2.0 || h / w > 2.0)) continue;
+
+              const key = title.toLowerCase().slice(0, 22);
+              if (seen.has(key)) continue;
+              seen.add(key);
+
+              const cleanQueryForMall = title.slice(0, 42);
+              items.push({
+                id: `naver-${items.length + 1}-${encodeURIComponent(key).slice(0, 16)}`,
+                title: title.slice(0, 68),
+                thumbnail: thumb,
+                naverShoppingUrl: `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(cleanQueryForMall)}`,
+                blogReviewUrl: `https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(`${cleanQueryForMall} 후기`)}`,
+                reviewQuery: cleanQueryForMall,
+              });
+
+              if (items.length >= 8) break;
+            }
+
+            res.statusCode = 200;
+            res.end(
+              JSON.stringify({
+                ok: true,
+                configured: true,
+                source: 'naver-image-discover',
+                query: rawQuery,
+                items,
+              }),
+            );
+            return;
+          }
+
           res.statusCode = 400;
           res.end(JSON.stringify({ ok: false, error: 'Unsupported mode' }));
         } catch {
           res.statusCode = 200;
-          res.end(JSON.stringify({ ok: false, configured: true, source: 'fallback' }));
+          res.end(JSON.stringify({ ok: false, configured: true, source: 'fallback', items: [] }));
         }
       });
     },

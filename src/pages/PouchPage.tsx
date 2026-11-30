@@ -256,7 +256,7 @@ export function PouchPage({
       {/* Main 2-Column Dashboard */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* LEFT COLUMN (lg:col-span-7) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 min-w-0 space-y-6">
           {/* 1. My Pouch Cosmetic List with PAO */}
           <section
             aria-label="내 파우치에 담은 화장품"
@@ -688,7 +688,7 @@ export function PouchPage({
         {/* RIGHT COLUMN (lg:col-span-5): AM / PM Routine Checklist */}
         <aside
           aria-label="AM PM 데일리 스킨케어 루틴 체크리스트"
-          className="lg:col-span-5 space-y-5 lg:sticky lg:top-28"
+          className="lg:col-span-5 min-w-0 space-y-5 lg:sticky lg:top-28"
         >
           <div className="bg-white border border-hairline rounded-2xl shadow-editorial p-5 sm:p-6 space-y-5">
             <div>

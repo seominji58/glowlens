@@ -103,8 +103,8 @@ export function NaverProductTrendCard({
       </div>
 
       {/* 8-week editorial bar chart */}
-      <div className="p-4 sm:p-5 rounded-xl bg-ivory/75 border border-hairline">
-        <div className="grid grid-cols-8 gap-2 sm:gap-3 items-end h-28">
+      <div className="p-3.5 sm:p-5 rounded-xl bg-ivory/75 border border-hairline overflow-x-auto">
+        <div className="grid grid-cols-8 gap-1.5 sm:gap-3 items-end h-28 min-w-[290px]">
           {trend.points.map((pt, idx) => {
             const pct = Math.max(12, Math.round((pt.ratio / maxVal) * 100));
             const isLast = idx === trend.points.length - 1;
