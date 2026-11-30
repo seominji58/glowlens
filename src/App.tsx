@@ -33,9 +33,6 @@ export function App() {
     removePouchItem,
     updatePouchOpenedDate,
     isInPouch,
-    externalPouchItems,
-    toggleExternalPouchItem,
-    removeExternalPouchItem,
     routineSteps,
     toggleRoutineStep,
     addProductToRoutine,
@@ -86,7 +83,7 @@ export function App() {
     <div className="min-h-screen bg-ivory text-charcoal flex flex-col">
       <Header
         activeTab={activeTab}
-        pouchCount={pouchItems.length + externalPouchItems.length}
+        pouchCount={pouchItems.length}
         onNavigate={handleNavigate}
       />
 
@@ -110,8 +107,6 @@ export function App() {
             onSelectProduct={handleSelectProduct}
             isInPouch={isInPouch}
             onTogglePouch={togglePouchItem}
-            savedExternalCodes={externalPouchItems.map((i) => i.code)}
-            onSaveExternalItem={toggleExternalPouchItem}
           />
         )}
 
@@ -130,12 +125,10 @@ export function App() {
         {activeTab === 'pouch' && (
           <PouchPage
             pouchItems={pouchItems}
-            externalPouchItems={externalPouchItems}
             routineSteps={routineSteps}
             skinLogs={skinLogs}
             streakDays={streakDays}
             onRemovePouchItem={removePouchItem}
-            onRemoveExternalPouchItem={removeExternalPouchItem}
             onUpdateOpenedDate={updatePouchOpenedDate}
             onToggleRoutineStep={toggleRoutineStep}
             onAddSkinLog={addSkinLog}

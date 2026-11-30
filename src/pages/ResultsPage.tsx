@@ -13,7 +13,6 @@ import {
   X,
 } from 'lucide-react';
 import { CompareModal } from '../components/CompareModal';
-import { LiveBeautySearchSection } from '../components/LiveBeautySearchSection';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
 import {
@@ -26,7 +25,6 @@ import {
   SKIN_TYPE_OPTIONS,
   TEXTURE_OPTIONS,
 } from '../data/products';
-import type { LiveBeautyItem } from '../lib/beautyApi';
 import { formatPrice, getCuratedProducts } from '../lib/curation';
 import type {
   CatalogFilters,
@@ -43,8 +41,6 @@ interface ResultsPageProps {
   onSelectProduct: (productId: string) => void;
   isInPouch: (productId: string) => boolean;
   onTogglePouch: (productId: string) => void;
-  savedExternalCodes: string[];
-  onSaveExternalItem: (item: LiveBeautyItem) => void;
 }
 
 const ALL_CATEGORIES: Array<{ value: 'all' | ProductCategory; label: string }> = [
@@ -67,8 +63,6 @@ export function ResultsPage({
   onSelectProduct,
   isInPouch,
   onTogglePouch,
-  savedExternalCodes,
-  onSaveExternalItem,
 }: ResultsPageProps) {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
@@ -266,7 +260,7 @@ export function ResultsPage({
             type="text"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
-            placeholder={`총 ${BEAUTY_PRODUCTS.length}종 공식 스튜디오 제품 중 브랜드·제품명·성분 검색 (예: AESTURA, Abib, CLINIQUE, Charlotte Tilbury, 세라마이드)`}
+            placeholder={`총 ${BEAUTY_PRODUCTS.length}종 K-뷰티 · 국내 인기 브랜드 중 검색 (예: 에스트라, 아비브, 라네즈, 토리든, 디올, 나스, 세라마이드)`}
             className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ivory border border-hairline text-xs sm:text-sm text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:border-rosegold"
           />
           {keyword && (
@@ -618,12 +612,6 @@ export function ResultsPage({
           </button>
         </div>
       )}
-
-      {/* Real Global Cosmetic DB Live Search (Open Beauty Facts) */}
-      <LiveBeautySearchSection
-        savedExternalCodes={savedExternalCodes}
-        onSaveExternalItem={onSaveExternalItem}
-      />
 
       <NonMedicalNotice />
 
