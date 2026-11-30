@@ -2,7 +2,6 @@ import { ArrowRight, Check, Clock, Palette, ShieldCheck, Sparkles } from 'lucide
 import { LiveWeatherBanner } from '../components/LiveWeatherBanner';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import {
-  BEAUTY_PRODUCTS,
   BUDGET_OPTIONS,
   CONCERN_OPTIONS,
   PERSONAL_COLOR_OPTIONS,
@@ -378,12 +377,11 @@ export function QuizPage({
         {/* Primary CTA Area */}
         <div className="pt-4 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs sm:text-sm text-charcoal-secondary text-center sm:text-left">
-            선택하신 5가지 취향으로{' '}
+            선택하신 5가지 취향을 바탕으로{' '}
             <strong className="text-charcoal font-semibold">
-              기초 {BEAUTY_PRODUCTS.filter((p) => p.line === 'skincare').length}종 · 색조{' '}
-              {BEAUTY_PRODUCTS.filter((p) => p.line === 'makeup').length}종
+              기초 스킨케어와 색조 메이크업
             </strong>
-            의 매칭 점수를 실시간 계산해요.
+            의 매칭 점수와 추천 근거를 실시간 계산해요.
           </p>
           <button
             type="button"
