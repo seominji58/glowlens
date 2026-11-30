@@ -280,3 +280,234 @@ export function calculatePaoStatus(
 export function formatPrice(price: number): string {
   return `${price.toLocaleString('ko-KR')}원`;
 }
+
+export interface MatchAxisItem {
+  key: string;
+  label: string;
+  percent: number;
+  status: 'match' | 'partial' | 'caution';
+  detail: string;
+}
+
+export interface ProductMatchReport {
+  axes: MatchAxisItem[];
+  pros: string[];
+  cautions: string[];
+  naverShoppingUrl: string;
+  oliveYoungUrl: string | null;
+}
+
+const OLIVE_YOUNG_BRANDS = new Set([
+  '에스트라',
+  '아비브',
+  '아렌시아',
+  '바이오힐보',
+  '조선미녀',
+  '바이오던스',
+  '셀퓨전씨',
+  '닥터자르트',
+  '라네즈',
+  '토리든',
+  '이니스프리',
+  '디오디너리',
+  '크리니크',
+  '베네피트',
+  '키엘',
+]);
+
+export function getMatchReport(
+  product: BeautyProduct,
+  profile: QuizProfile,
+): ProductMatchReport {
+  const skinLabel = SKIN_TYPE_LABELS[profile.skinType];
+  const textureLabel = TEXTURE_LABELS[profile.texture];
+  const toneLabel = PERSONAL_COLOR_LABELS[profile.personalColor];
+  const budgetLabel = BUDGET_LABELS[profile.budget];
+
+  // 1. Skin Type Axis
+  const skinMatch = product.skinTypes.includes(profile.skinType);
+  const skinAxis: MatchAxisItem = skinMatch
+    ? {
+        key: 'skin',
+        label: '피부 타입 적합도',
+        percent: 100,
+        status: 'match',
+        detail: `선택하신 ${skinLabel} 피부에 편안하게 쓰기 좋은 포뮬러로 분류되어 있어요.`,
+      }
+    : product.isHypoallergenic
+      ? {
+          key: 'skin',
+          label: '피부 타입 적합도',
+          percent: 65,
+          status: 'partial',
+          detail: `${skinLabel} 전용은 아니지만 저자극·클린 포뮬러라 소량 테스트 후 사용 가능해요.`,
+        }
+      : {
+          key: 'skin',
+          label: '피부 타입 적합도',
+          percent: 40,
+          status: 'caution',
+          detail: `주로 ${product.skinTypes.map((s) => SKIN_TYPE_LABELS[s]).join('·')} 피부에 맞춰진 제품이에요.`,
+        };
+
+  // 2. Concerns & Ingredients Axis
+  const matchedConcerns = profile.concerns.filter((c) => product.concerns.includes(c));
+  const ingNames = product.ingredients
+    .slice(0, 2)
+    .map((i) => i.name.split(' (')[0])
+    .join(' · ');
+  const concernRatio =
+    profile.concerns.length > 0 ? matchedConcerns.length / Math.min(profile.concerns.length, 2) : 0;
+  const concernAxis: MatchAxisItem =
+    matchedConcerns.length > 0
+      ? {
+          key: 'concerns',
+          label: '고민 · 핵심 성분 매칭',
+          percent: Math.min(100, Math.round(60 + concernRatio * 40)),
+          status: matchedConcerns.length >= Math.min(profile.concerns.length, 2) ? 'match' : 'partial',
+          detail: `[${matchedConcerns.map((c) => CONCERN_LABELS[c]).join('·')}] 고민에 대응하는 ${ingNames} 중심으로 설계됐어요.`,
+        }
+      : {
+          key: 'concerns',
+          label: '고민 · 핵심 성분 매칭',
+          percent: 45,
+          status: 'caution',
+          detail: `선택한 고민보다는 ${product.concerns.map((c) => CONCERN_LABELS[c]).join('·')} 케어에 더 초점이 맞춰져 있어요.`,
+        };
+
+  // 3. Texture Axis
+  const textureDiff = Math.abs(
+    TEXTURE_ORDER.indexOf(product.texture) - TEXTURE_ORDER.indexOf(profile.texture),
+  );
+  const textureAxis: MatchAxisItem =
+    textureDiff === 0
+      ? {
+          key: 'texture',
+          label: '선호 제형 일치',
+          percent: 100,
+          status: 'match',
+          detail: `선호하신 '${textureLabel}' 제형과 일치해요 (${product.finishLabel}).`,
+        }
+      : textureDiff === 1
+        ? {
+            key: 'texture',
+            label: '선호 제형 일치',
+            percent: 70,
+            status: 'partial',
+            detail: `선택하신 '${textureLabel}'보다 한 단계 ${TEXTURE_ORDER.indexOf(product.texture) > TEXTURE_ORDER.indexOf(profile.texture) ? '도톰한' : '가벼운'} '${TEXTURE_LABELS[product.texture]}' 제형이에요.`,
+          }
+        : {
+            key: 'texture',
+            label: '선호 제형 일치',
+            percent: 40,
+            status: 'caution',
+            detail: `선호 제형(${textureLabel})과 차이가 있는 '${TEXTURE_LABELS[product.texture]}' 타입이라 사용감 호불호가 있을 수 있어요.`,
+          };
+
+  // 4. Personal Color Axis
+  const toneMatch = isPersonalColorCompatible(product, profile.personalColor);
+  const toneAxis: MatchAxisItem =
+    product.line === 'skincare' && !product.swatch
+      ? {
+          key: 'tone',
+          label: '퍼스널컬러 · 톤 조화',
+          percent: 95,
+          status: 'match',
+          detail: `무색 스킨케어 포뮬러라 ${toneLabel} 메이크업 바탕으로도 자연스럽게 어우러져요.`,
+        }
+      : toneMatch
+        ? {
+            key: 'tone',
+            label: '퍼스널컬러 · 톤 조화',
+            percent: 100,
+            status: 'match',
+            detail: `${toneLabel} 피부 톤에 자연스럽게 어울리는 '${product.swatch?.shadeName ?? '맞춤 쉐이드'}' 계열이에요.`,
+          }
+        : {
+            key: 'tone',
+            label: '퍼스널컬러 · 톤 조화',
+            percent: 45,
+            status: 'caution',
+            detail: `${toneLabel}보다는 ${product.personalColors.slice(0, 2).map((t) => PERSONAL_COLOR_LABELS[t]).join('·')} 쪽에 더 잘 맞는 컬러예요.`,
+          };
+
+  // 5. Budget Axis
+  const productBudget = getBudgetRangeForPrice(product.price);
+  const budgetExact = productBudget === profile.budget;
+  const budgetAdj = isAdjacentBudget(productBudget, profile.budget);
+  const budgetAxis: MatchAxisItem = budgetExact
+    ? {
+        key: 'budget',
+        label: '희망 예산 적합도',
+        percent: 100,
+        status: 'match',
+        detail: `선택하신 '${budgetLabel}' 예산 범위(${formatPrice(product.price)}) 안에 딱 맞아요.`,
+      }
+    : budgetAdj
+      ? {
+          key: 'budget',
+          label: '희망 예산 적합도',
+          percent: 70,
+          status: 'partial',
+          detail: `참고가 ${formatPrice(product.price)}으로 희망 예산(${budgetLabel})과 인접한 가격대예요.`,
+        }
+      : {
+          key: 'budget',
+          label: '희망 예산 적합도',
+          percent: 35,
+          status: 'caution',
+          detail: `참고가 ${formatPrice(product.price)}으로 희망 예산(${budgetLabel})과 다소 차이가 있어요.`,
+        };
+
+  // Honest Pros
+  const pros: string[] = [];
+  if (skinMatch) pros.push(`${skinLabel} 피부의 데일리 루틴에 무리 없이 어우러지는 사용감`);
+  if (matchedConcerns.length > 0) {
+    pros.push(`${ingNames} 조합으로 [${matchedConcerns.map((c) => CONCERN_LABELS[c]).join('·')}] 고민 집중 보완`);
+  }
+  if (product.isVegan) pros.push('비건(Vegan) 포뮬러로 클린 뷰티 성분을 선호하는 분께 적합');
+  if (product.isFragranceFree) pros.push('인공 향료 부담을 줄인 무향·클린 처방');
+  if (product.swatch && toneMatch) pros.push(`${toneLabel} 피부에 들뜨지 않는 조화로운 발색 톤`);
+  if (pros.length < 3) {
+    pros.push(`${product.brand} 브랜드의 대표 인기 라인업으로 입문·재구매 만족도가 높음`);
+  }
+
+  // Honest Cautions (Objective pre-purchase checks!)
+  const cautions: string[] = [];
+  if (!product.isFragranceFree) {
+    cautions.push(
+      profile.skinType === 'sensitive'
+        ? '향료가 일부 포함되어 있어 향에 민감하다면 귀 뒤·손목에 소량 테스트 후 사용을 권장해요.'
+        : '은은한 브랜드 시그니처 향이 있어 완전 무향 제품을 선호한다면 호불호가 갈릴 수 있어요.',
+    );
+  }
+  if (!budgetExact && product.price > (profile.budget === 'under-20k' ? 20000 : 40000)) {
+    cautions.push(`참고가 ${formatPrice(product.price)}으로 설정하신 예산(${budgetLabel})보다 높은 편이에요.`);
+  }
+  if (profile.skinType === 'oily' && product.texture === 'cream') {
+    cautions.push('보습막이 있는 크림 제형이라 지성 피부는 아침보다 저녁 소량 사용이 더 쾌적해요.');
+  }
+  if (profile.skinType === 'dry' && product.texture === 'watery') {
+    cautions.push('가벼운 워터 제형이라 건성 피부는 단독 사용보다 보습 크림 레이어링을 권장해요.');
+  }
+  if (product.swatch && !toneMatch) {
+    cautions.push(`선택하신 ${toneLabel}과 다소 다른 계열이라 구매 전 실물 발색 리뷰 확인을 추천해요.`);
+  }
+  if (cautions.length < 2) {
+    cautions.push(`개봉 후 권장 사용기한(${product.paoMonths}개월) 내에 소진할 수 있도록 마이 파우치에 개봉일을 기록해 두세요.`);
+  }
+
+  const shortQuery = `${product.brand} ${product.name.split(' ').slice(0, 3).join(' ')}`;
+  const naverShoppingUrl = `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(shortQuery)}`;
+  const oliveYoungUrl = OLIVE_YOUNG_BRANDS.has(product.brand)
+    ? `https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=${encodeURIComponent(shortQuery)}`
+    : null;
+
+  return {
+    axes: [skinAxis, concernAxis, textureAxis, toneAxis, budgetAxis],
+    pros: pros.slice(0, 3),
+    cautions: cautions.slice(0, 2),
+    naverShoppingUrl,
+    oliveYoungUrl,
+  };
+}

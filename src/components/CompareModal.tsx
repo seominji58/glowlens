@@ -177,12 +177,12 @@ export function CompareModal({
                       </button>
                     </div>
                     <a
-                      href={product.storeSearchUrl}
+                      href={`https://search.shopping.naver.com/search/all?query=${encodeURIComponent(`${product.brand} ${product.name.split(' ').slice(0, 3).join(' ')}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1 text-[11px] font-medium text-charcoal-secondary hover:text-rosegold transition-colors py-1"
                     >
-                      <span>올리브영 실구매가 확인</span>
+                      <span>네이버 쇼핑 최저가 · 실리뷰 확인</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
