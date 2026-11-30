@@ -14,6 +14,7 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
+import { NaverProductTrendCard } from '../components/NaverProductTrendCard';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
 import {
@@ -331,28 +332,15 @@ export function DetailPage({
                 </button>
               </div>
 
-              <div className={`grid gap-2.5 ${report.oliveYoungUrl ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
-                <a
-                  href={report.naverShoppingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ivory hover:bg-sand border border-hairline text-charcoal text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <span>네이버 쇼핑 최저가 · 실리뷰 보기</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-charcoal-secondary" />
-                </a>
-                {report.oliveYoungUrl && (
-                  <a
-                    href={report.oliveYoungUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage-soft/70 hover:bg-sage-soft border border-sage/25 text-sage-deep text-xs sm:text-sm font-semibold transition-colors"
-                  >
-                    <span>올리브영 검색 · 리뷰 보기</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
+              <a
+                href={report.naverShoppingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ivory hover:bg-sand border border-hairline text-charcoal text-xs sm:text-sm font-semibold transition-colors"
+              >
+                <span>네이버 쇼핑 최저가 · 실리뷰 보기</span>
+                <ExternalLink className="w-3.5 h-3.5 text-charcoal-secondary" />
+              </a>
             </div>
           </div>
         </div>
@@ -456,6 +444,14 @@ export function DetailPage({
           </div>
         </div>
       </section>
+
+      {/* Live NAVER DataLab Product Search Trend */}
+      <NaverProductTrendCard
+        brand={product.brand}
+        name={product.name}
+        line={product.line}
+        naverShoppingUrl={report.naverShoppingUrl}
+      />
 
       {/* Section 1: Key Cosmetic Ingredients Highlight */}
       <section aria-label="핵심 화장품 성분 하이라이트" className="space-y-4">

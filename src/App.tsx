@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { AuthModal } from './components/AuthModal';
 import { Header } from './components/Header';
 import { BEAUTY_PRODUCTS } from './data/products';
+import { useAuth } from './hooks/useAuth';
 import { useGlowLensStore } from './hooks/useGlowLensStore';
 import { DetailPage } from './pages/DetailPage';
 import { PouchPage } from './pages/PouchPage';
@@ -25,6 +27,9 @@ const DEFAULT_FILTERS: CatalogFilters = {
 };
 
 export function App() {
+  const { user, signIn, signUp, signInDemo, signOut } = useAuth();
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | null>(null);
+
   const {
     profile,
     setProfile,
@@ -40,7 +45,7 @@ export function App() {
     addSkinLog,
     deleteSkinLog,
     streakDays,
-  } = useGlowLensStore();
+  } = useGlowLensStore(user?.id ?? null);
 
   const [activeTab, setActiveTab] = useState<AppTab>('quiz');
   const [detailProductId, setDetailProductId] = useState<string>(
@@ -84,7 +89,10 @@ export function App() {
       <Header
         activeTab={activeTab}
         pouchCount={pouchItems.length}
+        user={user}
         onNavigate={handleNavigate}
+        onOpenAuth={(mode) => setAuthModalMode(mode)}
+        onSignOut={signOut}
       />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
@@ -124,10 +132,12 @@ export function App() {
 
         {activeTab === 'pouch' && (
           <PouchPage
+            user={user}
             pouchItems={pouchItems}
             routineSteps={routineSteps}
             skinLogs={skinLogs}
             streakDays={streakDays}
+            onOpenAuth={(mode) => setAuthModalMode(mode)}
             onRemovePouchItem={removePouchItem}
             onUpdateOpenedDate={updatePouchOpenedDate}
             onToggleRoutineStep={toggleRoutineStep}
@@ -138,6 +148,16 @@ export function App() {
           />
         )}
       </main>
+
+      {authModalMode && (
+        <AuthModal
+          initialMode={authModalMode}
+          onClose={() => setAuthModalMode(null)}
+          onSignIn={signIn}
+          onSignUp={signUp}
+          onDemoLogin={signInDemo}
+        />
+      )}
 
       <footer className="mt-12 border-t border-hairline bg-sand/45">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

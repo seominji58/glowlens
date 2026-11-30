@@ -15,12 +15,15 @@ import type {
   RoutineStep,
 } from '../types/curation';
 
-const STORAGE_KEYS = {
-  profile: 'glowlens_v5_profile',
-  pouch: 'glowlens_v5_pouch',
-  routine: 'glowlens_v5_routine',
-  logs: 'glowlens_v5_logs',
-} as const;
+function getStorageKeys(userId: string | null) {
+  const scope = userId ?? 'guest';
+  return {
+    profile: `glowlens_v5_${scope}_profile`,
+    pouch: `glowlens_v5_${scope}_pouch`,
+    routine: `glowlens_v5_${scope}_routine`,
+    logs: `glowlens_v5_${scope}_logs`,
+  } as const;
+}
 
 function getTodayDateString(): string {
   const now = new Date();
@@ -131,42 +134,54 @@ function calculateStreakDays(
 
 export type NewSkinLogInput = Omit<DailySkinLog, 'id' | 'createdAt'>;
 
-export function useGlowLensStore() {
+export function useGlowLensStore(userId: string | null = null) {
+  const keys = useMemo(() => getStorageKeys(userId), [userId]);
+
   const [profile, setProfile] = useState<QuizProfile>(() =>
-    readStorage<QuizProfile>(STORAGE_KEYS.profile, DEFAULT_QUIZ_PROFILE, isValidProfile),
+    readStorage<QuizProfile>(keys.profile, DEFAULT_QUIZ_PROFILE, isValidProfile),
   );
 
   const [pouchItems, setPouchItems] = useState<PouchItem[]>(() =>
-    readStorage<PouchItem[]>(STORAGE_KEYS.pouch, INITIAL_POUCH_ITEMS, isArrayValue<PouchItem>),
+    readStorage<PouchItem[]>(keys.pouch, INITIAL_POUCH_ITEMS, isArrayValue<PouchItem>),
   );
 
   const [routineSteps, setRoutineSteps] = useState<RoutineStep[]>(() =>
     readStorage<RoutineStep[]>(
-      STORAGE_KEYS.routine,
+      keys.routine,
       INITIAL_ROUTINE_STEPS,
       isArrayValue<RoutineStep>,
     ),
   );
 
   const [skinLogs, setSkinLogs] = useState<DailySkinLog[]>(() =>
-    readStorage<DailySkinLog[]>(STORAGE_KEYS.logs, INITIAL_SKIN_LOGS, isArrayValue<DailySkinLog>),
+    readStorage<DailySkinLog[]>(keys.logs, INITIAL_SKIN_LOGS, isArrayValue<DailySkinLog>),
   );
 
+  // Reload account-scoped data when switching logged-in member or logging out
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.profile, profile);
-  }, [profile]);
+    setProfile(readStorage<QuizProfile>(keys.profile, DEFAULT_QUIZ_PROFILE, isValidProfile));
+    setPouchItems(readStorage<PouchItem[]>(keys.pouch, INITIAL_POUCH_ITEMS, isArrayValue<PouchItem>));
+    setRoutineSteps(
+      readStorage<RoutineStep[]>(keys.routine, INITIAL_ROUTINE_STEPS, isArrayValue<RoutineStep>),
+    );
+    setSkinLogs(readStorage<DailySkinLog[]>(keys.logs, INITIAL_SKIN_LOGS, isArrayValue<DailySkinLog>));
+  }, [keys]);
 
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.pouch, pouchItems);
-  }, [pouchItems]);
+    writeStorage(keys.profile, profile);
+  }, [keys.profile, profile]);
 
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.routine, routineSteps);
-  }, [routineSteps]);
+    writeStorage(keys.pouch, pouchItems);
+  }, [keys.pouch, pouchItems]);
 
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.logs, skinLogs);
-  }, [skinLogs]);
+    writeStorage(keys.routine, routineSteps);
+  }, [keys.routine, routineSteps]);
+
+  useEffect(() => {
+    writeStorage(keys.logs, skinLogs);
+  }, [keys.logs, skinLogs]);
 
   const resetProfile = useCallback(() => {
     setProfile(DEFAULT_QUIZ_PROFILE);

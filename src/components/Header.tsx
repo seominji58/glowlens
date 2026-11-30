@@ -1,13 +1,24 @@
-import { Heart, SlidersHorizontal, Sparkles, ShieldCheck } from 'lucide-react';
+import { Heart, LogOut, SlidersHorizontal, Sparkles, ShieldCheck, User } from 'lucide-react';
+import type { AuthUser } from '../hooks/useAuth';
 import type { AppTab } from '../types/curation';
 
 interface HeaderProps {
   activeTab: AppTab;
   pouchCount: number;
+  user: AuthUser | null;
   onNavigate: (tab: Exclude<AppTab, 'detail'>) => void;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
+  onSignOut: () => void;
 }
 
-export function Header({ activeTab, pouchCount, onNavigate }: HeaderProps) {
+export function Header({
+  activeTab,
+  pouchCount,
+  user,
+  onNavigate,
+  onOpenAuth,
+  onSignOut,
+}: HeaderProps) {
   const isResultsActive = activeTab === 'results' || activeTab === 'detail';
 
   const navItems: Array<{
@@ -120,6 +131,53 @@ export function Header({ activeTab, pouchCount, onNavigate }: HeaderProps) {
               </button>
             ))}
           </nav>
+
+          {/* Member Auth Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {user ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('pouch')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-hairline hover:border-rosegold text-xs font-semibold text-charcoal transition-colors"
+                  title={`${user.nickname} (${user.email})`}
+                >
+                  <span className="w-5 h-5 rounded-full bg-rosegold-soft text-rosegold-hover inline-flex items-center justify-center text-[11px] font-bold">
+                    {user.nickname.slice(0, 1)}
+                  </span>
+                  <span className="hidden md:inline max-w-[84px] truncate">{user.nickname}님</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  aria-label="로그아웃"
+                  title="로그아웃"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ivory hover:bg-sand border border-hairline text-xs font-medium text-charcoal-secondary hover:text-charcoal transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span className="hidden lg:inline">로그아웃</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth('login')}
+                  className="px-3 py-1.5 rounded-full text-xs font-semibold text-charcoal-secondary hover:text-charcoal hover:bg-sand/70 transition-colors"
+                >
+                  로그인
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth('signup')}
+                  className="inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-full bg-rosegold hover:bg-rosegold-hover text-white text-xs font-semibold shadow-soft transition-colors"
+                >
+                  <User className="w-3.5 h-3.5 hidden sm:block" />
+                  <span>회원가입</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
 

@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { CompareModal } from '../components/CompareModal';
+import { NaverBeautyTrendCard } from '../components/NaverBeautyTrendCard';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
 import {
@@ -233,6 +234,25 @@ export function ResultsPage({
           </button>
         </div>
       </section>
+
+      {/* Live NAVER Shopping Insight Beauty Trend Card */}
+      <NaverBeautyTrendCard
+        onSelectCategoryShortcut={(target) => {
+          if (target === 'suncare') {
+            onUpdateFilters({
+              ...filters,
+              line: 'skincare',
+              category: 'suncare',
+            });
+          } else {
+            onUpdateFilters({
+              ...filters,
+              line: target,
+              category: 'all',
+            });
+          }
+        }}
+      />
 
       {/* Filter & Sort Bar */}
       <section
