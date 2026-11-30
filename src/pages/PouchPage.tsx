@@ -17,6 +17,7 @@ import { LiveWeatherBanner } from '../components/LiveWeatherBanner';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
 import { BEAUTY_PRODUCTS, CATEGORY_LABELS } from '../data/products';
+import type { AuthUser } from '../hooks/useAuth';
 import type { NewSkinLogInput } from '../hooks/useGlowLensStore';
 import { calculatePaoStatus, formatPrice } from '../lib/curation';
 import { MAX_MEMO_LENGTH, validateMemo } from '../lib/sanitize';
@@ -28,10 +29,12 @@ import type {
 } from '../types/curation';
 
 interface PouchPageProps {
+  user: AuthUser | null;
   pouchItems: PouchItem[];
   routineSteps: RoutineStep[];
   skinLogs: DailySkinLog[];
   streakDays: number;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
   onRemovePouchItem: (productId: string) => void;
   onUpdateOpenedDate: (productId: string, openedAt: string) => void;
   onToggleRoutineStep: (stepId: string) => void;
@@ -61,10 +64,12 @@ function formatCompletedTime(iso?: string): string | null {
 }
 
 export function PouchPage({
+  user,
   pouchItems,
   routineSteps,
   skinLogs,
   streakDays,
+  onOpenAuth,
   onRemovePouchItem,
   onUpdateOpenedDate,
   onToggleRoutineStep,
@@ -203,11 +208,32 @@ export function PouchPage({
               MY POUCH &amp; DAILY SKIN DIARY
             </p>
             <h1 className="font-editorial text-2xl sm:text-[28px] font-semibold text-charcoal tracking-tight">
-              마이 파우치 &amp; 일일 피부 루틴 다이어리
+              {user ? `${user.nickname}님의 마이 파우치 & 일일 피부 루틴` : '마이 파우치 & 일일 피부 루틴 다이어리'}
             </h1>
             <p className="text-xs sm:text-sm text-charcoal-secondary">
-              보유 화장품의 개봉 권장기한(PAO)과 오늘의 피부 컨디션·AM/PM 루틴을 한 화면에서 가볍게 관리하세요.
+              {user
+                ? `${user.email} 계정으로 파우치·개봉기한(PAO)·일일 피부 기록이 자동 보관되고 있어요.`
+                : '보유 화장품의 개봉 권장기한(PAO)과 오늘의 피부 컨디션·AM/PM 루틴을 한 화면에서 가볍게 관리하세요.'}
             </p>
+            {!user && (
+              <div className="pt-2 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth('signup')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rosegold hover:bg-rosegold-hover text-white text-xs font-semibold shadow-soft transition-colors"
+                >
+                  <span>회원가입하고 내 계정으로 기록 보관하기</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth('login')}
+                  className="text-xs font-semibold text-charcoal-secondary hover:text-charcoal underline underline-offset-4"
+                >
+                  이미 계정이 있으신가요? 로그인
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">

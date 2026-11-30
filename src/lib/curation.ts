@@ -294,26 +294,7 @@ export interface ProductMatchReport {
   pros: string[];
   cautions: string[];
   naverShoppingUrl: string;
-  oliveYoungUrl: string | null;
 }
-
-const OLIVE_YOUNG_BRANDS = new Set([
-  '에스트라',
-  '아비브',
-  '아렌시아',
-  '바이오힐보',
-  '조선미녀',
-  '바이오던스',
-  '셀퓨전씨',
-  '닥터자르트',
-  '라네즈',
-  '토리든',
-  '이니스프리',
-  '디오디너리',
-  '크리니크',
-  '베네피트',
-  '키엘',
-]);
 
 export function getMatchReport(
   product: BeautyProduct,
@@ -499,15 +480,11 @@ export function getMatchReport(
 
   const shortQuery = `${product.brand} ${product.name.split(' ').slice(0, 3).join(' ')}`;
   const naverShoppingUrl = `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(shortQuery)}`;
-  const oliveYoungUrl = OLIVE_YOUNG_BRANDS.has(product.brand)
-    ? `https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=${encodeURIComponent(shortQuery)}`
-    : null;
 
   return {
     axes: [skinAxis, concernAxis, textureAxis, toneAxis, budgetAxis],
     pros: pros.slice(0, 3),
     cautions: cautions.slice(0, 2),
     naverShoppingUrl,
-    oliveYoungUrl,
   };
 }
