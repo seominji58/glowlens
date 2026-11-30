@@ -1,3 +1,4 @@
+import obfCatalog from './obfCatalog.json';
 import type {
   BeautyConcern,
   BeautyProduct,
@@ -1409,6 +1410,7 @@ export const BEAUTY_PRODUCTS: BeautyProduct[] = [
     storeSearchUrl: oySearch('메이블린 핏미 블러쉬'),
     visualPalette: { bg: '#F7EBF1', accent: '#B35D7E', bottleTint: '#E4BFD0' },
   },
+  ...(obfCatalog as BeautyProduct[]),
 ];
 
 export const INITIAL_POUCH_ITEMS: PouchItem[] = [

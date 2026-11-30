@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  ChevronDown,
   Heart,
   RotateCcw,
   Scale,
+  Search,
   SlidersHorizontal,
   Sparkles,
   Check,
@@ -70,10 +72,30 @@ export function ResultsPage({
 }: ResultsPageProps) {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [keyword, setKeyword] = useState('');
+  const [visibleCount, setVisibleCount] = useState(18);
 
-  const curatedProducts = useMemo(
-    () => getCuratedProducts(BEAUTY_PRODUCTS, profile, filters),
-    [profile, filters],
+  const curatedProducts = useMemo(() => {
+    const base = getCuratedProducts(BEAUTY_PRODUCTS, profile, filters);
+    const q = keyword.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.brandEn.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q)) ||
+        p.ingredients.some((i) => i.name.toLowerCase().includes(q)),
+    );
+  }, [profile, filters, keyword]);
+
+  useEffect(() => {
+    setVisibleCount(18);
+  }, [filters, keyword, profile]);
+
+  const displayedProducts = useMemo(
+    () => curatedProducts.slice(0, visibleCount),
+    [curatedProducts, visibleCount],
   );
 
   const allScoredProducts = useMemo(
@@ -237,6 +259,28 @@ export function ResultsPage({
         aria-label="추천 결과 필터"
         className="bg-white border border-hairline rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm"
       >
+        {/* Keyword Search within 152 Real Products */}
+        <div className="relative">
+          <Search className="w-4 h-4 text-charcoal-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            placeholder={`총 ${BEAUTY_PRODUCTS.length}종 실제 화장품 중 브랜드·제품명·성분 검색 (예: 토리든, COSRX, CeraVe, MAC, 히알루론산)`}
+            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-ivory border border-hairline text-xs sm:text-sm text-charcoal placeholder:text-charcoal-muted focus:outline-none focus:border-rosegold"
+          />
+          {keyword && (
+            <button
+              type="button"
+              onClick={() => setKeyword('')}
+              aria-label="검색어 지우기"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-muted hover:text-charcoal"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
         {/* Row 1: Line Switcher + Sort Dropdown */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="inline-flex items-center gap-1 bg-sand/70 p-1 rounded-xl border border-hairline self-start">
@@ -399,7 +443,7 @@ export function ResultsPage({
           aria-label="맞춤 추천 화장품 목록"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {curatedProducts.map((product) => {
+          {displayedProducts.map((product) => {
             const saved = isInPouch(product.id);
             return (
               <article
@@ -550,6 +594,29 @@ export function ResultsPage({
             );
           })}
         </section>
+      )}
+
+      {/* Load More Pagination */}
+      {curatedProducts.length > displayedProducts.length && (
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((prev) => prev + 18)}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-rosegold-soft border border-hairline hover:border-rosegold text-sm font-semibold text-charcoal shadow-sm transition-colors"
+          >
+            <ChevronDown className="w-4 h-4 text-rosegold" />
+            <span>
+              더 보기 (+18개 · 현재 {displayedProducts.length} / {curatedProducts.length}종)
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setVisibleCount(curatedProducts.length)}
+            className="px-4 py-3 rounded-xl text-xs font-semibold text-charcoal-secondary hover:text-charcoal underline underline-offset-4"
+          >
+            전체 {curatedProducts.length}종 한 번에 보기
+          </button>
+        </div>
       )}
 
       {/* Real Global Cosmetic DB Live Search (Open Beauty Facts) */}
