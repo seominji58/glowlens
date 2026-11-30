@@ -17,11 +17,11 @@ import type {
 } from '../types/curation';
 
 const STORAGE_KEYS = {
-  profile: 'glowlens_v2_profile',
-  pouch: 'glowlens_v2_pouch',
-  externalPouch: 'glowlens_v2_external_pouch',
-  routine: 'glowlens_v2_routine',
-  logs: 'glowlens_v2_logs',
+  profile: 'glowlens_v3_profile',
+  pouch: 'glowlens_v3_pouch',
+  externalPouch: 'glowlens_v3_external_pouch',
+  routine: 'glowlens_v3_routine',
+  logs: 'glowlens_v3_logs',
 } as const;
 
 function getTodayDateString(): string {

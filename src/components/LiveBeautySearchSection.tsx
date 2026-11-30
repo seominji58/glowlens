@@ -79,7 +79,7 @@ export function LiveBeautySearchSection({
             원하는 실제 화장품 · 전성분 바로 검색하기
           </h2>
           <p className="text-xs sm:text-sm text-charcoal-secondary break-keep">
-            큐레이션 16종 외에도 전 세계 실제 화장품 DB에서 브랜드·제품을 실시간으로 검색해 패키지 사진과 전성분(INCI)을 확인하고 마이 파우치에 저장할 수 있어요.
+            큐레이션 24종 외에도 전 세계 실제 화장품 DB에서 브랜드·제품을 실시간으로 검색해 패키지 사진과 전성분(INCI)을 확인하고 마이 파우치에 저장할 수 있어요.
           </p>
         </div>
       </div>
