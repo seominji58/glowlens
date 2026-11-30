@@ -81,5 +81,5 @@ Stitch 디자인 시스템([DESIGN.md](./DESIGN.md): Warm Ivory `#FAF7F2` · Ros
 | 4 | `Agent_Plan` | [docs/Agent_Plan.md](./docs/Agent_Plan.md) | 완료 |
 | 5 | `GitHub_URL` | https://github.com/seominji58/glowlens | 완료 |
 | 6 | `PR_URL` | *(PR 생성 후 기입)* | 진행 예정 |
-| 7 | `Vercel_URL` | *(배포 완료 후 기입)* | 진행 예정 |
+| 7 | `Vercel_URL` | https://glowlens-phi.vercel.app | 완료 |
 | 8 | `Architecture_Diagram` | [docs/Architecture_Diagram.md](./docs/Architecture_Diagram.md) | 완료 |
