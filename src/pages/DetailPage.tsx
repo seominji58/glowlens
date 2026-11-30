@@ -14,6 +14,7 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
+import { NaverProductTrendCard } from '../components/NaverProductTrendCard';
 import { NonMedicalNotice } from '../components/NonMedicalNotice';
 import { ProductVisual } from '../components/ProductVisual';
 import {
@@ -443,6 +444,14 @@ export function DetailPage({
           </div>
         </div>
       </section>
+
+      {/* Live NAVER DataLab Product Search Trend */}
+      <NaverProductTrendCard
+        brand={product.brand}
+        name={product.name}
+        line={product.line}
+        naverShoppingUrl={report.naverShoppingUrl}
+      />
 
       {/* Section 1: Key Cosmetic Ingredients Highlight */}
       <section aria-label="핵심 화장품 성분 하이라이트" className="space-y-4">
