@@ -81,6 +81,10 @@ Stitch 디자인 시스템([DESIGN.md](./DESIGN.md): Warm Ivory `#FAF7F2` · Ros
 | [**PR #2**](https://github.com/seominji58/glowlens/pull/2) | Merged | 한국인 친숙 K-뷰티·백화점 브랜드 110종 정제, **5대 항목 투명 추천 근거 & 구매 전 솔직 체크포인트**, 네이버 쇼핑 링크 연결 |
 | [**PR #3**](https://github.com/seominji58/glowlens/pull/3) | Merged | **회원가입·로그인(SHA-256)** 및 계정별 파우치 분리 저장, **NAVER API HUB 서버리스 프록시(`/api/naver-insight`)** + 쇼핑인사이트·검색어트렌드 연동 |
 | [**PR #4**](https://github.com/seominji58/glowlens/pull/4) | Merged | **NAVER 블로그 실시간 후기**, 한국 베스트셀러 24종 추가(`naverKbeautyCatalog.json`), **NAVER 실시간 한국 화장품 탐색**, 전 뷰포트 반응형 레이아웃 보완 |
+| **`docs/update-submission-and-production-docs`** | 분리 진행 | 실제 운영 배포 상태 및 14주차 제출 요건 기준 Git 문서 6종 현행화 (`docs/*` 독립 브랜치) |
+| **`fix/naver-discover-quality-filter`** | 분리 진행 | 실운영 QA 중 발견된 NAVER 이미지 탐색 비화장품(보고서·비쇼핑 도메인) 노이즈 필터링 핫픽스 (`fix/*` 독립 브랜치) |
+
+> **브랜치 전략 회고 및 개선**: 초기 프로토타입에서 실데이터·네이버 API로 빠르게 연속 피벗(PR #1~#4)할 때는 단일 `feat/*` 브랜치에서 단계별 PR·CI·Preview 검증을 수행했습니다. 이후 변경 단위 추적성을 높이기 위해 머지 완료된 기존 `feat/*` 브랜치를 정리하고, 문서 현행화(`docs/*`)와 실운영 버그 수정(`fix/*`)부터는 **목적별 독립 브랜치 생성 → CI/Preview 검수 → Human Merge → 브랜치 삭제** 전략으로 개선했습니다.
 
 ---
 

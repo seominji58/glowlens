@@ -65,3 +65,5 @@
   - [PR #2](https://github.com/seominji58/glowlens/pull/2): 한국 친숙 브랜드 110종 정제, 5대 항목 추천 근거 & 구매 전 체크포인트, 네이버 쇼핑 연결
   - [PR #3](https://github.com/seominji58/glowlens/pull/3): 회원가입/로그인(SHA-256), NAVER API HUB 서버리스 프록시(쇼핑인사이트·검색어트렌드)
   - [PR #4](https://github.com/seominji58/glowlens/pull/4): NAVER 블로그 실시간 후기, 한국 베스트셀러 24종 추가, 네이버 실시간 화장품 탐색, 전 뷰포트 반응형 보완
+- **브랜치 전략 개선 이력**:
+  - PR #1~#4 구간에서는 연속 기능 피벗을 단일 `feat/*` 브랜치로 진행했으나, 추적성 개선을 위해 이후 `docs/update-submission-and-production-docs`(문서 현행화)와 `fix/naver-discover-quality-filter`(실운영 API 비화장품 노이즈 수정)부터 목적별 독립 브랜치 전략(`feat/` · `docs/` · `fix/`)을 적용했습니다.
