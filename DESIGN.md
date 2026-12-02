@@ -66,11 +66,15 @@
    - 기본: `#FFFFFF` 배경 + `#E8DFD5` 1px 보더
    - 선택됨: `#F5E8E2` 배경 + `#C68B77` 1.5px 보더 + 우측 상단 로즈골드 체크 아이콘
 3. **Product Curation Card**
-   - 상단: 제품 카테고리 배지 + 세이지그린 매칭도 배지(`96% 매칭`) + 하트(파우치 저장) 버튼
-   - 중단: 브랜드명, 제품명, 가격대, 핵심 추천 이유 태그 2~3개
-   - 하단: `상세 & 루틴 보기` 버튼 (Secondary) / `비교 담기` 토글 (2차 PR 확장용)
-4. **Navigation (Responsive Web — Mobile-First)**
-   - 상단 헤더: `GlowLens` 세리프 워드마크 + 3개 핵심 탭(`큐레이션 퀴즈`, `추천 결과`, `마이 파우치`) + 파우치 저장 개수 배지
-   - 모바일 뷰포트에서는 하단 고정 탭바 또는 깔끔한 상단 필(Pill) 네비게이션 제공
-5. **Input & Validation UI (My Pouch Memo)**
-   - 글자수 실시간 카운터(`0 / 200`), 빈 값 제출 시 `#C75D5D` 인라인 안내, HTML 특수문자 안전 텍스트 렌더링
+   - 상단: 제품 카테고리 배지 + 세이지그린 매칭도 배지(`96% 매칭`) + 하트(파우치 저장) 버튼 (`right-14` 여백 확보로 좁은 화면 겹침 방지)
+   - 중단: 브랜드명, 제품명(`line-clamp-2`), 가격대, 색조 퍼스널컬러 스워치 필, 핵심 추천 이유 태그
+   - 하단: `비교 담기` 토글(2종 스펙 비교 모달 `CompareModal`) + `상세 · 리뷰 보기` 버튼
+4. **Live Editorial Data Cards (NAVER API HUB & Weather)**
+   - 추천 결과 상단 `NaverBeautyTrendCard`: 세이지/로즈골드 미니 막대 스파크라인으로 8주 뷰티 쇼핑 추이 표시
+   - 제품 상세 `NaverProductTrendCard` & `NaverBlogReviewsCard`: 8주 검색 관심도 차트(모바일 가로 안전 스크롤) + 주제별 실제 블로그 후기 카드
+   - 마이 파우치 `LiveWeatherBanner`: Open-Meteo 서울 실시간 기온·습도 배너
+5. **Navigation & Auth (Responsive Web — 360px ~ 1440px+)**
+   - 상단 헤더: `GlowLens` 세리프 워드마크 + 3개 핵심 탭(`큐레이션 퀴즈`, `추천 결과`, `마이 파우치` + 파우치 배지) + 회원 인증 버튼(`로그인`/`회원가입` 또는 `닉네임님`/`로그아웃`, `AuthModal`)
+   - 768px 미만 모바일·분할 창에서는 탭 겹침 방지를 위해 전용 2단 필(Pill) 네비게이션으로 자동 전환, 전 영역 `word-break: keep-all` 및 `overflow-x-hidden` 적용
+6. **Input & Validation UI (My Pouch Memo & Auth)**
+   - 글자수 실시간 카운터(`0 / 200`), 빈 값·유효성 오류 시 `#C75D5D` 인라인 안내, HTML 특수문자 이스케이프 기반 안전한 텍스트 렌더링
