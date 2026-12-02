@@ -278,14 +278,26 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
               }>;
             };
             const seen = new Set<string>();
-            const items: Array<{
-              id: string;
-              title: string;
-              thumbnail: string;
-              naverShoppingUrl: string;
-              blogReviewUrl: string;
-              reviewQuery: string;
+            const candidates: Array<{
+              priority: number;
+              item: {
+                id: string;
+                title: string;
+                thumbnail: string;
+                naverShoppingUrl: string;
+                blogReviewUrl: string;
+                reviewQuery: string;
+              };
             }> = [];
+
+            const blockedTitleRe =
+              /#|더쿠|인스티즈|디시인사이드|네이트판|블로그|포스트|보고서|논문|특허|감지기|기술개발|학회|연구|뉴스|기자/;
+            const blockedThumbRe =
+              /theqoo|post-phinf|blogfiles|kisti\.re\.kr|koreascience|dbpia|riss\.kr/i;
+            const shoppingMallThumbRe =
+              /shopping\.phinf\.naver\.net|shop-phinf\.pstatic\.net|shop\d*\.phinf\.naver\.net|oliveyoung|lottedfs|halfclub|msscdn|ssgcdn|coupangcdn|lotteon|kurly/i;
+            const beautyKeywordRe =
+              /화장품|크림|세럼|토너|틴트|쿠션|블러셔|선크림|선스틱|립|파운데이션|앰플|패드|로션|에센스|클렌징|클렌저|마스크|미스트|파우더|프라이머|컨실러|치크|섀도우|글로스|스틱|밤|젤|오일|뷰티|코스메틱|스킨/i;
 
             for (const item of data.items ?? []) {
               const title = stripHtml(item.title)
@@ -298,26 +310,35 @@ function naverInsightDevPlugin(keyId: string, keySecret: string): Plugin {
               const h = Number(item.sizeheight ?? 0);
 
               if (!title || title.length < 4 || !thumb.startsWith('https://')) continue;
-              if (/#|더쿠|인스티즈|디시인사이드|네이트판|블로그|포스트/.test(title)) continue;
-              if (/theqoo|post-phinf|blogfiles/i.test(thumb)) continue;
+              if (blockedTitleRe.test(title) || blockedThumbRe.test(thumb)) continue;
               if (w > 0 && h > 0 && (w < 180 || h < 180 || w / h > 2.0 || h / w > 2.0)) continue;
+
+              const isMallThumb = shoppingMallThumbRe.test(thumb);
+              const hasBeautySignal = beautyKeywordRe.test(title);
+              if (!isMallThumb && !hasBeautySignal) continue;
 
               const key = title.toLowerCase().slice(0, 22);
               if (seen.has(key)) continue;
               seen.add(key);
 
               const cleanQueryForMall = title.slice(0, 42);
-              items.push({
-                id: `naver-${items.length + 1}-${encodeURIComponent(key).slice(0, 16)}`,
-                title: title.slice(0, 68),
-                thumbnail: thumb,
-                naverShoppingUrl: `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(cleanQueryForMall)}`,
-                blogReviewUrl: `https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(`${cleanQueryForMall} 후기`)}`,
-                reviewQuery: cleanQueryForMall,
+              candidates.push({
+                priority: isMallThumb ? 0 : 1,
+                item: {
+                  id: `naver-${candidates.length + 1}-${encodeURIComponent(key).slice(0, 16)}`,
+                  title: title.slice(0, 68),
+                  thumbnail: thumb,
+                  naverShoppingUrl: `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(cleanQueryForMall)}`,
+                  blogReviewUrl: `https://search.naver.com/search.naver?where=blog&query=${encodeURIComponent(`${cleanQueryForMall} 후기`)}`,
+                  reviewQuery: cleanQueryForMall,
+                },
               });
-
-              if (items.length >= 8) break;
             }
+
+            const items = candidates
+              .sort((a, b) => a.priority - b.priority)
+              .slice(0, 8)
+              .map((entry) => entry.item);
 
             res.statusCode = 200;
             res.end(
